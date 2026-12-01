@@ -99,7 +99,7 @@ function page_head(string $title, string $extra = ''): void
 {
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>' . e($title) . '</title>' . $extra
+        . '<title>' . e($title) . '</title>' . '<link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">' . $extra
         . '<style>body{font-family:"DM Sans",system-ui,sans-serif;background:#faf9fd;color:#1d1b2e;margin:0;padding:48px 20px;text-align:center}'
         . 'a{color:#3D1F8C}a:focus-visible{outline:3px solid #f08a24;outline-offset:2px}h1{color:#3D1F8C}</style></head><body>';
 }
@@ -223,6 +223,7 @@ header('Cache-Control: public, max-age=300');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($name) ?> | Oasis19</title>
+<link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:type" content="website">

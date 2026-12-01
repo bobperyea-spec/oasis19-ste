@@ -74,6 +74,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business directory | Oasis19</title>
+<link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">
 <meta name="description" content="Businesses on Oasis19. Browse their pages, visit their websites, and read their latest updates.">
 <link rel="canonical" href="https://oasis19.com/businesses">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

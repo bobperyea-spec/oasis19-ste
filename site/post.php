@@ -96,6 +96,7 @@ function page_msg(int $code, string $title, string $msg): void
     if ($code === 503) header('Retry-After: 120');
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($title) . ' | Oasis19</title><meta name="robots" content="noindex">'
+        . '<link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">'
         . '<style>body{font-family:"DM Sans",system-ui,sans-serif;background:#faf9fd;color:#1d1b2e;margin:0;padding:48px 20px;text-align:center}a{color:#3D1F8C}h1{color:#3D1F8C}</style></head><body>'
         . '<main><h1>' . e($title) . '</h1><p>' . e($msg) . '</p><p><a href="https://oasis19.com/">Back to Oasis19</a></p></main></body></html>';
     exit;
@@ -175,6 +176,7 @@ header('Cache-Control: public, max-age=300');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?> | <?= e($oasis) ?> | Oasis19</title>
+<link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:type" content="article">
