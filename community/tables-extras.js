@@ -1,6 +1,8 @@
 /* Oasis19 table extras: Campaign files (folders + documents) and Initiative. Needs tables.js (window.TblX). */ /* deploy-test 2026-11-22 */
 (function () {
 'use strict';
+/* Mobile fix 2026-12-04: base css hides the whole left menu at 640px and under, which removed Home, Castle and tables on phones. Keep the bottom bar visible. */
+(function(){var m=document.createElement('style');m.id='mobileNavFix';m.textContent='@media(max-width:760px){.sidebar-left{display:block !important}.sidebar-left #legalBtn,.sidebar-left #legalMenu{display:none !important}}';document.head.appendChild(m);})();
 var X = window.TblX;
 if (!X) return;
 
