@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim your business page | Oasis19</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/community/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/community/business.css">
+<link rel="stylesheet" href="/community/join.css">
+</head>
+<body class="jn">
+<header class="topbar">
+  <a class="brand" href="/"><img src="/images/logo-v2.png" alt="Oasis19" height="36"></a>
+  <a class="back" id="c-back" href="/">Back to Oasis19</a>
+</header>
+<main id="main">
+  <section class="jn-sec jn-formsec">
+    <div class="jn-in">
+      <section class="card narrow" id="claim-card">
+        <h1 class="jn-formh" id="c-title">Claim your business page</h1>
+        <p id="c-intro">Loading your page...</p>
+
+        <div id="c-signed" hidden>
+          <p>You're signed in as <strong id="c-who"></strong>. Claiming makes this page yours and publishes it on Oasis19.</p>
+          <button type="button" class="btn" id="c-claim">Claim and publish my page</button>
+          <p class="muted"><a href="#" id="c-switch">Use a different account</a></p>
+        </div>
+
+        <form id="c-new" novalidate hidden>
+          <h2>Create your free account</h2>
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" type="text" maxlength="40" autocomplete="name" required>
+            <p class="err" id="err-c-name" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" type="email" autocomplete="email" required>
+            <p class="err" id="err-c-email" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="c-pass">Password</label>
+            <input id="c-pass" type="password" minlength="10" autocomplete="new-password" required aria-describedby="c-pass-hint">
+            <p class="hint" id="c-pass-hint">At least 10 characters. Use a password you don't use anywhere else.</p>
+            <p class="err" id="err-c-pass" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label><input id="c-agree" type="checkbox"> I agree to the <a href="/community/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/community/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+            <p class="err" id="err-c-agree" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn" id="c-submit">Claim my page</button>
+          <p class="muted">Already have an Oasis19 account? <a href="#" id="c-to-signin">Sign in instead</a>.</p>
+        </form>
+
+        <form id="c-signin" novalidate hidden>
+          <h2>Sign in to claim</h2>
+          <div class="field">
+            <label for="s-email">Email</label>
+            <input id="s-email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="s-pass">Password</label>
+            <input id="s-pass" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn" id="s-submit">Sign in and claim</button>
+          <p class="muted">New to Oasis19? <a href="#" id="c-to-new">Create an account instead</a>.</p>
+        </form>
+
+        <p class="msg" id="c-msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="jn-foot"><div class="jn-in"><a href="/businesses">Business directory</a><a href="/community/privacy.html">Privacy</a><a href="/community/terms.html">Terms</a></div></footer>
+<script src="/community/vendor-supabase.js"></script>
+<script src="/community/claim.js"></script>
+</body>
+</html>

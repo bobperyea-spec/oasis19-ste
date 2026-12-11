@@ -1,5 +1,6 @@
 <?php
 // Oasis19 public business profile: /b/{slug} -> business.php?slug={slug}
+// Private preview (2026-12-11): business.php?preview={code} shows a hidden page that is not public yet, with a Claim button.
 declare(strict_types=1);
 
 const SB_BASE = 'https://qcsnxchphbtgumdazbpq.supabase.co';
@@ -52,12 +53,12 @@ function cut(string $s, int $n): string
     return substr($s, 0, $n);
 }
 
-function rpc(string $fn, string $slug): array
+function rpc(string $fn, string $slug, string $param = 'p_slug'): array
 {
     $ch = curl_init(SB_BASE . '/rest/v1/rpc/' . $fn);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['p_slug' => $slug]),
+        CURLOPT_POSTFIELDS     => json_encode([$param => $slug]),
         CURLOPT_HTTPHEADER     => [
             'apikey: ' . SB_KEY,
             'Authorization: Bearer ' . SB_KEY,
@@ -107,6 +108,8 @@ function page_head(string $title, string $extra = ''): void
 header('X-Content-Type-Options: nosniff');
 
 $slug = isset($_GET['slug']) && is_string($_GET['slug']) ? $_GET['slug'] : '';
+$previewCode = isset($_GET['preview']) && is_string($_GET['preview']) ? $_GET['preview'] : '';
+$isPreview = false;
 $notFound = function (): void {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
@@ -117,11 +120,18 @@ $notFound = function (): void {
     exit;
 };
 
-if (!preg_match('/^[a-z0-9-]{3,60}$/', $slug)) {
-    $notFound();
+if ($previewCode !== '') {
+    if (!preg_match('/^[a-f0-9]{40}$/', $previewCode)) {
+        $notFound();
+    }
+    $isPreview = true;
+    $res = rpc('preview_business', $previewCode, 'p_code');
+} else {
+    if (!preg_match('/^[a-z0-9-]{3,60}$/', $slug)) {
+        $notFound();
+    }
+    $res = rpc('public_business', $slug);
 }
-
-$res = rpc('public_business', $slug);
 if (!$res['ok']) {
     http_response_code(503);
     header('Retry-After: 120');
@@ -137,8 +147,13 @@ if (!is_array($b) || $b === [] || str_field($b, 'name') === '') {
     $notFound();
 }
 
-$pr = rpc('public_business_posts', $slug);
-$posts = ($pr['ok'] && is_array($pr['data'])) ? $pr['data'] : [];
+if ($isPreview) {
+    $slug = str_field($b, 'slug');
+    $posts = [];
+} else {
+    $pr = rpc('public_business_posts', $slug);
+    $posts = ($pr['ok'] && is_array($pr['data'])) ? $pr['data'] : [];
+}
 
 // ---- Fields ----
 $name     = str_field($b, 'name');
@@ -215,7 +230,13 @@ if ($same) $ld['sameAs'] = $same;
 $ldJson = json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
 
 header('Content-Type: text/html; charset=utf-8');
-header('Cache-Control: public, max-age=300');
+if ($isPreview) {
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Referrer-Policy: no-referrer');
+} else {
+    header('Cache-Control: public, max-age=300');
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -225,7 +246,9 @@ header('Cache-Control: public, max-age=300');
 <title><?= e($name) ?> | Oasis19</title>
 <link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">
 <meta name="description" content="<?= e($desc) ?>">
+<?php if ($isPreview): ?><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><?php else: ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
+<?php endif; ?>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oasis19">
 <meta property="og:title" content="<?= e($name) ?> | Oasis19">
@@ -233,7 +256,7 @@ header('Cache-Control: public, max-age=300');
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json"><?= $ldJson ?></script>
+<?php if (!$isPreview): ?><script type="application/ld+json"><?= $ldJson ?></script><?php endif; ?>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:#faf9fd;color:#1d1b2e;line-height:1.6}
@@ -271,6 +294,10 @@ cite{font-style:normal;font-weight:700;color:#3D1F8C}
 .post img{max-width:100%;height:auto;border-radius:10px;display:block}
 .post time{color:#666;font-size:.85rem}
 .muted{color:#666;font-size:.9rem}
+.pv{background:#fff4e6;border-bottom:2px solid #f08a24;padding:14px 0}
+.pv .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pv p{margin:0}
+.pv .btn{background:#f08a24}.pv .btn:hover{background:#d9761a}
 footer{margin-top:36px;border-top:1px solid #e6e2f2;background:#fff;padding:24px 0;color:#666;font-size:.9rem}
 footer a{margin-right:14px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}h1{font-size:1.6rem}}
@@ -281,6 +308,12 @@ footer a{margin-right:14px}
 <a class="brand" href="https://oasis19.com/"><img src="/images/logo-v2.png" width="32" height="32" alt=""><span>Oasis19</span></a>
 <a href="https://oasis19.com/community/">Join the conversation</a>
 </div></header>
+<?php if ($isPreview): ?>
+<div class="pv" role="region" aria-label="Preview notice"><div class="wrap">
+<p><strong>Preview:</strong> this page was built for <?= e($name) ?> from its website. It isn't public yet, and only people with this link can see it.</p>
+<a class="btn" href="/community/claim.html?code=<?= e($previewCode) ?>">Claim this page</a>
+</div></div>
+<?php endif; ?>
 <main class="wrap">
 <section class="hero" aria-labelledby="biz-name">
 <div>
