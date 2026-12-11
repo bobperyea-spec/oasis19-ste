@@ -113,7 +113,7 @@ $isPreview = false;
 $notFound = function (): void {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
-    header('Cache-Control: public, max-age=300');
+    header(isset($_GET['preview']) ? 'Cache-Control: no-store' : 'Cache-Control: public, max-age=300');
     page_head('Page not found | Oasis19', '<meta name="robots" content="noindex">');
     echo '<main><h1>Page not found</h1><p>We could not find that business page. It may have moved or is not published yet.</p>'
         . '<p><a href="https://oasis19.com/">Back to Oasis19</a></p></main></body></html>';
