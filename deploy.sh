@@ -69,5 +69,7 @@ fi
 # d60 roller 2026-12-12: public page at /d60/ (new folder, nothing overwritten)
 if [ -f site/d60/index.html ]; then
   mkdir -p "$D/d60" && cp -f site/d60/index.html "$D/d60/index.html"
+  # Web app files 2026-12-12: manifest, service worker and icons
+  cp -f site/d60/manifest.webmanifest site/d60/sw.js site/d60/*.png "$D/d60/" 2>/dev/null
 fi
 exit 0
