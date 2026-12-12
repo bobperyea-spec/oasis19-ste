@@ -1386,3 +1386,61 @@ X.init = function () {
     return base(fn, args, opts);
   };
 })();
+
+/* Display fixes 2026-12-12: (1) dice on the table say "with advantage / Edge" in their tooltip,
+   (2) the d60 gets bold colors like the other dice, (3) The Castle doesn't list your own table twice
+   (it stays under My tables and is left out of Looking for players / Full tables). Undo: delete this block. */
+(function () {
+  'use strict';
+  if (typeof sb === 'undefined') return;
+  var st = document.createElement('style');
+  st.textContent = '.die.d60{background:linear-gradient(145deg,#ffd36b,#e8a317)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.5)!important}';
+  document.head.appendChild(st);
+  function txt(el) { return el ? (el.textContent || '').trim() : ''; }
+  function dedupeCastle() {
+    var box = document.getElementById('screen-castle'); if (!box) return;
+    var secs = Array.prototype.slice.call(box.querySelectorAll('.tbl-section'));
+    var mineSec = secs.find(function (s) { return txt(s) === 'My tables'; }); if (!mineSec) return;
+    var mineGrid = mineSec.nextElementSibling; if (!mineGrid) return;
+    var keys = {};
+    mineGrid.querySelectorAll('.tbl-card').forEach(function (c) { keys[txt(c.querySelector('.tbl-name')) + '|' + txt(c.querySelector('.tbl-dm'))] = 1; });
+    secs.forEach(function (s) {
+      if (s === mineSec) return;
+      var grid = s.nextElementSibling; if (!grid || !grid.classList.contains('tbl-grid-list')) return;
+      var removed = false;
+      grid.querySelectorAll('.tbl-card').forEach(function (c) { if (keys[txt(c.querySelector('.tbl-name')) + '|' + txt(c.querySelector('.tbl-dm'))]) { c.remove(); removed = true; } });
+      if (removed && !grid.querySelector('.tbl-card')) {
+        if (txt(s) === 'Looking for players') grid.replaceWith(h('div', { class: 'empty', text: 'No open seats at other tables right now. Start a table and invite players!' }));
+        else { grid.remove(); s.remove(); }
+      }
+    });
+  }
+  var tipBusy = false;
+  function diceTips() {
+    var z = document.getElementById('diceZone'); if (!z || tipBusy) return;
+    var dice = z.querySelectorAll('.die'); if (!dice.length) return;
+    var sig = Array.prototype.map.call(dice, function (d) { return d.title; }).join('#');
+    if (z.dataset.tipSig === sig) return;
+    var S = null; try { S = window.TblX && window.TblX.S && window.TblX.S(); } catch (e) {}
+    if (!S || !S.o) return;
+    tipBusy = true;
+    sb.from('posts').select('id, roll').eq('oasis_id', S.o.id).eq('channel', 'table').not('roll', 'is', null).is('roll_cleared_at', null).order('created_at', { ascending: false }).limit(3).then(function (r) {
+      tipBusy = false;
+      var rows = r.data || [], now = z.querySelectorAll('.die');
+      rows.forEach(function (p, i) {
+        var d = p.roll, el = now[i]; if (!d || !el || !d.keep) return;
+        var lbl = d.label || (d.sides === 60 ? (d.keep === 'high' ? 'Edge' : 'Snag') : (d.keep === 'high' ? 'advantage' : 'disadvantage'));
+        var res = Array.isArray(d.results) ? d.results.join(' and ') : '';
+        el.title = '1d' + d.sides + (d.mod ? (d.mod > 0 ? '+' : '') + d.mod : '') + ' with ' + lbl + ': ' + res + ', kept ' + d.kept + ' = ' + d.total;
+      });
+      z.dataset.tipSig = Array.prototype.map.call(z.querySelectorAll('.die'), function (x) { return x.title; }).join('#');
+    }, function () { tipBusy = false; });
+  }
+  var timer = null;
+  var obs = new MutationObserver(function () {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; try { dedupeCastle(); } catch (e) {} try { diceTips(); } catch (e) {} }, 60);
+  });
+  function start() { obs.observe(document.body, { childList: true, subtree: true }); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
