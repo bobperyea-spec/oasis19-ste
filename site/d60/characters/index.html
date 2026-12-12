@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready-made BUGS d60 Characters | Oasis19</title>
+<meta name="description" content="Six ready-made characters for the BUGS d60 roleplaying game. Pick one, print it or keep it on your phone, and start playing. Free, no sign-in.">
+<link rel="canonical" href="https://oasis19.com/d60/characters/">
+<link rel="icon" href="/d60/icon-192.png">
+<link rel="manifest" href="/d60/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/d60/apple-touch-icon.png">
+<meta name="theme-color" content="#5B2FBE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="d60 Roller">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oasis19">
+<meta property="og:title" content="Ready-made BUGS d60 Characters | Oasis19">
+<meta property="og:description" content="Pick a character and start playing. Free, no sign-in.">
+<meta property="og:url" content="https://oasis19.com/d60/characters/">
+<meta property="og:image" content="https://oasis19.com/d60/icon-512.png">
+<style>
+*{box-sizing:border-box}
+:root{--purple:#5B2FBE;--purple-dk:#3E1F94;--purple-tint:#f1ebff;--orange:#E8620A;--gold:#FFD36B;--ink:#1d1036;--ink2:#4a4166;--ink3:#6b6485;--line:#e6e0f5;--bg:#f6f4fb}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+a{color:var(--purple)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.15rem}
+.brand img{width:34px;height:34px;border-radius:8px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:var(--purple);color:#fff}
+.btn-ghost{background:#fff;color:var(--purple);border:1px solid #d9d0f2}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 4px}
+.sub{color:var(--ink3);margin:0 0 14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 16px}
+.picker a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);font-weight:700}
+.picker a small{display:block;font-weight:400;color:var(--ink3);font-size:.78rem}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 18px;break-inside:avoid;page-break-inside:avoid}
+.sheet h2{margin:0;font-size:1.35rem}
+.concept{color:var(--ink2);margin:2px 0 10px;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.att{background:var(--purple-tint);border-radius:10px;padding:6px 8px;text-align:center}
+.att b{display:block;font-size:1.15rem}
+.att span{font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--ink2)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stats div{background:#fff7e0;border-radius:10px;padding:6px 10px;font-size:.9rem}
+.mut{background:#e6f8f4;border-left:4px solid #00B4A0;border-radius:8px;padding:8px 10px;margin:8px 0}
+dl{margin:8px 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;font-size:.92rem}
+dt{font-weight:700;color:var(--ink2)}
+dd{margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.offer{background:linear-gradient(135deg,#1e64dc,#5B2FBE 55%,#E8620A);color:#fff;border-radius:18px;padding:18px;margin:0 0 18px}
+.offer h2{margin:0 0 6px}
+.offer .btn{background:#fff;color:var(--purple)}
+footer{color:var(--ink3);font-size:.85rem;padding:10px 0 40px;text-align:center}
+footer a{color:var(--ink3)}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media print{
+  body{background:#fff}
+  header.top,.bar,.picker,.actions,.offer,footer,.noprint{display:none !important}
+  .sheet{border:1px solid #999;border-radius:6px;page-break-after:always}
+  .sheet.solo-hide{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/d60/"><img src="/d60/icon-192.png" alt="">d60 Roller</a>
+  <a class="btn btn-primary" href="/community/">Sign up free</a>
+</header>
+<h1>Ready-made characters</h1>
+<p class="sub">No time to roll? Grab a mutant and play. Print one, or screenshot it to your phone. Free, no sign-in.</p>
+<div class="bar">
+  <a class="btn btn-ghost" href="/d60/">&#x1F3B2; Open the roller</a>
+  <button type="button" class="btn btn-ghost" id="printAll">&#x1F5A8; Print all</button>
+</div>
+<nav class="picker" id="picker" aria-label="Characters"></nav>
+<div id="sheets"></div>
+<section class="offer" aria-label="Free adventure">
+  <h2>Free adventure: A Day at the Beach</h2>
+  <p>Sign up free on Oasis19 and get A Day at the Beach, a pick-up-and-play mini adventure for BUGS d60, with six more survivors ready to play.</p>
+  <a class="btn" href="/community/">Sign up free and get the adventure</a>
+</section>
+<p class="sub" style="text-align:center">Want a character of your own? The free Quickstart has the full random character rules.</p>
+<footer>
+  <a href="/d60/">d60 Roller</a> &middot; <a href="/">Oasis19</a> &middot; <a href="/community/terms.html">Terms</a> &middot; <a href="/community/privacy.html">Privacy</a>
+</footer>
+</div>
+<script type="application/json" id="chars">
+[
+ {
+  "name": "Hollis Grange",
+  "concept": "Retired farmer who refuses to let the fields die.",
+  "attributes": {
+   "Might": 10,
+   "Agility": 0,
+   "Intellect": 0,
+   "Awareness": 5,
+   "Compassion": 5,
+   "Conniving": -5
+  },
+  "health": 40,
+  "armor": "2 (canvas work coat)",
+  "fate": 3,
+  "mutation": "Leaf Skin. In sunlight, he gets back 5 Health an hour and needs no food.",
+  "skills": "Survive +, Craft +, Fight +, Perform minus",
+  "weapons": "Pitchfork (medium, 8)",
+  "gear": "Seed packets, hand-crank radio, 50 feet of rope",
+  "drive": "Replant the town's fields.",
+  "shadow": "Stubborn as a fence post.",
+  "connection": "His late wife's garden."
+ },
+ {
+  "name": "Kiko Tran",
+  "concept": "Teen skateboard courier, fastest runner in town.",
+  "attributes": {
+   "Might": -5,
+   "Agility": 10,
+   "Intellect": 0,
+   "Awareness": 5,
+   "Compassion": 0,
+   "Conniving": 5
+  },
+  "health": 25,
+  "armor": "",
+  "fate": 3,
+  "mutation": "Ghost Step. She makes no sound when she moves.",
+  "skills": "Move +, Notice +, Perform +, Craft minus",
+  "weapons": "Skateboard (light, 5)",
+  "gear": "Walkie-talkies, a bag of candy bars, two cans of spray paint",
+  "drive": "Be the fastest runner in town.",
+  "shadow": "Can't resist showing off.",
+  "connection": "Her crew of messengers."
+ },
+ {
+  "name": "Dr. Ines Albright",
+  "concept": "High school science teacher with a theory about what happened.",
+  "attributes": {
+   "Might": -5,
+   "Agility": 0,
+   "Intellect": 10,
+   "Awareness": 5,
+   "Compassion": 5,
+   "Conniving": 0
+  },
+  "health": 25,
+  "armor": "",
+  "fate": 3,
+  "mutation": "Static Touch. A touch shocks for 5, full damage to drones and bots.",
+  "skills": "Investigate +, Craft +, Persuade +, Fight minus",
+  "weapons": "Three road flares (light, 5, fire)",
+  "gear": "Chemistry kit, notebook full of theories, gas mask",
+  "drive": "Figure out what caused all this.",
+  "shadow": "Trusts experiments more than people.",
+  "connection": "Her old students."
+ },
+ {
+  "name": "Boone \"Tank\" Wallace",
+  "concept": "Nightclub bouncer built like a door.",
+  "attributes": {
+   "Might": 10,
+   "Agility": 0,
+   "Intellect": -5,
+   "Awareness": 5,
+   "Compassion": 0,
+   "Conniving": 5
+  },
+  "health": 40,
+  "armor": "4 (Bony Plates)",
+  "fate": 3,
+  "mutation": "Bony Plates. Armor 4, but a Snag on swimming.",
+  "skills": "Fight +, Persuade +, Notice +, Investigate minus",
+  "weapons": "Sledgehammer (heavy, 12)",
+  "gear": "Flashlight, first aid kit, a ring of keys to every bar downtown",
+  "drive": "Protect anyone weaker.",
+  "shadow": "Can't say no to a fight.",
+  "connection": "The bar he used to guard."
+ },
+ {
+  "name": "Sister Agnes Moyo",
+  "concept": "Retired nun who turned the chapel into a shelter.",
+  "attributes": {
+   "Might": 5,
+   "Agility": 0,
+   "Intellect": 0,
+   "Awareness": 5,
+   "Compassion": 10,
+   "Conniving": -5
+  },
+  "health": 35,
+  "armor": "",
+  "fate": 3,
+  "mutation": "Fear Scent. Once per fight, one group of foes rolls to flee right away.",
+  "skills": "Persuade +, Survive +, Notice +, Move minus",
+  "weapons": "Oak walking staff (medium, 8)",
+  "gear": "First aid kit, box of candles, the chapel key",
+  "drive": "Keep the chapel open as a shelter.",
+  "shadow": "Blames herself for the ones she couldn't save.",
+  "connection": "The bell in the tower."
+ },
+ {
+  "name": "Rico \"Rat King\" Vance",
+  "concept": "City sewer worker who knows every tunnel under town.",
+  "attributes": {
+   "Might": 0,
+   "Agility": 5,
+   "Intellect": 0,
+   "Awareness": 10,
+   "Compassion": -5,
+   "Conniving": 5
+  },
+  "health": 30,
+  "armor": "2 (rubber waders)",
+  "fate": 3,
+  "mutation": "Rat Tongue. He talks to rats. Compassion DR 35 makes a rat swarm leave him alone (with his minus 5, that's hard).",
+  "skills": "Survive +, Notice +, Move +, Persuade minus",
+  "weapons": "Crowbar (medium, 8; Edge to force doors)",
+  "gear": "Headlamp, gas mask, hand-drawn tunnel map",
+  "drive": "Map every tunnel under town.",
+  "shadow": "More at ease with rats than people.",
+  "connection": "Duchess, a giant white rat."
+ }
+]
+</script>
+<script>
+(function () {
+  'use strict';
+  var chars = JSON.parse(document.getElementById('chars').textContent);
+  var ATTS = ['Might', 'Agility', 'Intellect', 'Awareness', 'Compassion', 'Conniving'];
+  function t(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function sign(n) { n = +n || 0; return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
+  var picker = document.getElementById('picker'), box = document.getElementById('sheets');
+  chars.forEach(function (c, i) {
+    var id = 'c' + (i + 1);
+    var a = t('a'); a.href = '#' + id; a.textContent = c.name; a.appendChild(t('small', null, c.concept)); picker.appendChild(a);
+    var s = t('article', 'sheet'); s.id = id;
+    s.appendChild(t('h2', null, c.name));
+    s.appendChild(t('p', 'concept', c.concept));
+    var g = t('div', 'grid');
+    ATTS.forEach(function (k) { var d = t('div', 'att'); d.appendChild(t('b', null, sign((c.attributes || {})[k]))); d.appendChild(t('span', null, k)); g.appendChild(d); });
+    s.appendChild(g);
+    var st = t('div', 'stats');
+    [['Health', c.health], ['Armor', c.armor], ['Fate Points', c.fate]].forEach(function (p) { if (p[1] != null && p[1] !== '') st.appendChild(t('div', null, p[0] + ': ' + p[1])); });
+    s.appendChild(st);
+    if (c.mutation) { var m = t('div', 'mut'); var mb = t('b', null, 'Mutation: '); m.appendChild(mb); m.appendChild(document.createTextNode(c.mutation)); s.appendChild(m); }
+    var dl = t('dl');
+    [['Skills', c.skills], ['Drive', c.drive], ['Shadow', c.shadow], ['Connection', c.connection], ['Weapons', c.weapons], ['Gear', c.gear], ['How to play', c.tip]].forEach(function (p) {
+      if (!p[1]) return; dl.appendChild(t('dt', null, p[0])); dl.appendChild(t('dd', null, Array.isArray(p[1]) ? p[1].join(', ') : p[1]));
+    });
+    s.appendChild(dl);
+    var act = t('div', 'actions');
+    var pr = t('button', 'btn btn-ghost', '\u{1F5A8} Print this one'); pr.type = 'button';
+    pr.onclick = function () { document.querySelectorAll('.sheet').forEach(function (x) { x.classList.toggle('solo-hide', x !== s); }); window.print(); document.querySelectorAll('.sheet').forEach(function (x) { x.classList.remove('solo-hide'); }); };
+    var roll = t('a', 'btn btn-primary', '\u{1F3B2} Roll for ' + c.name.split(' ')[0]); roll.href = '/d60/';
+    act.appendChild(pr); act.appendChild(roll); s.appendChild(act);
+    box.appendChild(s);
+  });
+  document.getElementById('printAll').onclick = function () { window.print(); };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/d60/sw.js', { scope: '/d60/' }).catch(function () {});
+})();
+</script>
+</body>
+</html>

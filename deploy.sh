@@ -71,5 +71,7 @@ if [ -f site/d60/index.html ]; then
   mkdir -p "$D/d60" && cp -f site/d60/index.html "$D/d60/index.html"
   # Web app files 2026-12-12: manifest, service worker and icons
   cp -f site/d60/manifest.webmanifest site/d60/sw.js site/d60/*.png "$D/d60/" 2>/dev/null
+  # Ready-made characters page 2026-12-12
+  [ -f site/d60/characters/index.html ] && mkdir -p "$D/d60/characters" && cp -f site/d60/characters/index.html "$D/d60/characters/index.html"
 fi
 exit 0
