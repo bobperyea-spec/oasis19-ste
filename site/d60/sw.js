@@ -1,5 +1,5 @@
 // d60 Roller service worker: keeps the roller working offline once it has been opened.
-const CACHE = 'd60-roller-v3';
+const CACHE = 'd60-roller-v4';
 const SHELL = ['/d60/', '/d60/characters/', '/d60/manifest.webmanifest', '/d60/icon-192.png', '/d60/icon-512.png', '/d60/apple-touch-icon.png', '/images/logo-v2.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

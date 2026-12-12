@@ -55,7 +55,55 @@ dd{margin:0}
 .offer .btn{background:#fff;color:var(--purple)}
 footer{color:var(--ink3);font-size:.85rem;padding:10px 0 40px;text-align:center}
 footer a{color:var(--ink3)}
-@media (max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+
+.sh.filled { font-size: 9.5pt; line-height: 1.35; color: #141310; }
+.sh.filled .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6pt; }
+.sh.filled .top svg { width: 1.5in; }
+.sh.filled .top .lbl { font-family: Anton, Impact, 'Arial Black', sans-serif; font-size: 18pt; letter-spacing: 1pt; }
+.sh.filled .intro { background: #141310; color: #F4EFE6; padding: 7pt 11pt 8pt; margin-bottom: 6pt; }
+.sh.filled .intro h2 { font-family: Anton, Impact, 'Arial Black', sans-serif; font-weight: normal; font-size: 20pt; margin: 0; border: none; padding: 0; text-transform: none; letter-spacing: 0.5pt; color: #F4EFE6; }
+.sh.filled .intro p { margin: 2pt 0 0; font-size: 9.6pt; }
+.sh.filled .intro .tagl { color: #F2A33A; font-weight: 700; }
+.sh.filled .box { border: 1.6pt solid #141310; padding: 4pt 9pt 5pt; margin-bottom: 5pt; }
+.sh.filled .hd { font-family: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-size: 13pt; letter-spacing: 1.5pt; margin: 0 0 2pt; }
+.sh.filled .hd small { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 7.5pt; letter-spacing: 0; color: #5C5649; margin-left: 6pt; }
+.sh.filled .line { border-bottom: 0.8pt solid #8C8577; min-height: 16pt; display: flex; align-items: flex-end; gap: 6pt; padding-bottom: 1pt; }
+.sh.filled .line b { font-size: 8pt; min-width: 0.75in; }
+.sh.filled .line span { font-size: 9.5pt; }
+.sh.filled .cols { display: flex; gap: 9pt; }
+.sh.filled .cols > * { flex: 1; }
+.sh.filled .attr { display: flex; justify-content: space-between; align-items: center; margin: 2pt 0; }
+.sh.filled .mod { width: 0.55in; height: 0.27in; border: 1.2pt solid #141310; border-radius: 4pt; text-align: center; font-weight: 800; font-size: 11pt; line-height: 0.27in; }
+.sh.filled .sph { font-weight: 800; font-size: 7.5pt; letter-spacing: 2pt; text-transform: uppercase; color: #5C5649; }
+.sh.filled .sk { display: flex; justify-content: space-between; align-items: center; border-bottom: 0.6pt solid #D9D1C2; padding: 1.2pt 0; }
+.sh.filled .pips span { display: inline-block; width: 13pt; height: 13pt; border: 1pt solid #141310; border-radius: 50%; text-align: center; line-height: 12pt; font-size: 7.5pt; margin-left: 3pt; }
+.sh.filled .pips span.on { background: #141310; color: #F4EFE6; font-weight: 800; }
+.sh.filled .big { height: 0.36in; border: 1.2pt solid #141310; border-radius: 4pt; margin-top: 2pt; text-align: center; font-weight: 800; font-size: 14pt; line-height: 0.36in; }
+.sh.filled .fate span { display: inline-block; width: 0.28in; height: 0.28in; border: 1.2pt solid #141310; border-radius: 50%; margin: 3pt 3pt 0 0; }
+.sh.filled .fate span.on { background: #F2A33A; }
+.sh table { width: 100%; border-collapse: collapse; margin: 0; font-size: 9.2pt; }
+.sh th { background: none; color: #5C5649; text-align: left; font-size: 7.5pt; letter-spacing: 1.5pt; text-transform: uppercase; padding: 1pt 0; font-weight: 800; }
+.sh td { border-bottom: 0.8pt solid #8C8577; height: 15pt; padding: 1pt 0; background: none !important; }
+.sh.filled .notes p:not(.hd) { margin: 0 0 3pt; font-size: 9.2pt; }
+.sh.filled .ref { background: #141310; color: #F4EFE6; padding: 5pt 10pt; font-size: 8.2pt; line-height: 1.45; }
+.sh.filled .ref b { color: #F2A33A; }
+
+/* Character sheets: same layout as the Quickstart book */
+:root{--ink-sheet:#1E1B16}
+.sheetwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px;overflow-x:auto}
+.sh.filled{max-width:7.6in;margin:0 auto}
+.sh.filled .top svg{max-width:1.5in;height:auto}
+@media (max-width:600px){.sh.filled .cols{flex-direction:column;gap:0}.sh.filled{font-size:10.5pt}}
+@media print{
+  @page{margin:0.4in 0.45in}
+  .sheetwrap{border:0;border-radius:0;padding:0;margin:0;page-break-after:always;break-after:page;overflow:visible}
+  .sheetwrap:last-of-type{page-break-after:auto;break-after:auto}
+  .sheetwrap.solo-hide{display:none}
+  .sheetwrap .actions{display:none !important}
+  .sh.filled .sheetpage{break-before:auto}
+}
+
 @media print{
   body{background:#fff}
   header.top,.bar,.picker,.actions,.offer,footer,.noprint{display:none !important}
@@ -76,8 +124,159 @@ footer a{color:var(--ink3)}
   <a class="btn btn-ghost" href="/d60/">&#x1F3B2; Open the roller</a>
   <button type="button" class="btn btn-ghost" id="printAll">&#x1F5A8; Print all</button>
 </div>
-<nav class="picker" id="picker" aria-label="Characters"></nav>
-<div id="sheets"></div>
+<nav class="picker" id="picker" aria-label="Characters"><a href="#c1">Hollis Grange<small>Retired farmer</small></a><a href="#c2">Kiko Tran<small>Teen skateboard courier</small></a><a href="#c3">Dr. Ines Albright<small>High school science teacher</small></a><a href="#c4">Boone &quot;Tank&quot; Wallace<small>Nightclub bouncer</small></a><a href="#c5">Sister Agnes Moyo<small>Retired nun</small></a><a href="#c6">Rico &quot;Rat King&quot; Vance<small>City sewer worker</small></a></nav>
+<div id="sheets">
+<div class="sheetwrap"><section class="sheetpage sh filled" id="c1">
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="BUGS d60 logo, road sign option">
+<rect x="8" y="22" width="290" height="106" rx="12" fill="#2F4A3B" stroke="#F4EFE6" stroke-width="6"/>
+<circle cx="24" cy="118" r="9" fill="#8A3B1E"/><circle cx="34" cy="124" r="5" fill="#8A3B1E"/>
+<circle cx="250" cy="32" r="7" fill="#8A3B1E"/><circle cx="118" cy="126" r="4" fill="#8A3B1E"/>
+<circle cx="24" cy="38" r="4" fill="#CFC5B4"/><circle cx="24" cy="112" r="4" fill="#CFC5B4"/>
+<text x="148" y="110" text-anchor="middle" font-family="Anton" font-size="84" letter-spacing="4" fill="#F4EFE6">BUGS</text>
+<polygon points="380.2,88.5 366.8,111.8 343.5,125.2 316.5,125.2 293.2,111.8 279.8,88.5 279.8,61.5 293.2,38.2 316.5,24.8 343.5,24.8 366.8,38.2 380.2,61.5" fill="#F2A33A" stroke="#141310" stroke-width="6"/>
+<text x="330" y="91" text-anchor="middle" font-family="Anton" font-size="44" fill="#141310">d60</text>
+</svg><span class="lbl">CHARACTER SHEET</span></div>
+<div class="intro"><h2>Hollis Grange</h2><p class="tagl">Retired farmer</p><p>Hollis refuses to let the fields die. He&#x27;s slow to anger, hard to move and stronger than he looks at seventy.</p></div>
+<div class="box"><div class="cols"><div class="line"><b>Name</b><span>Hollis Grange</span></div><div class="line"><b>Player</b><span></span></div></div>
+<div class="line"><b>Concept</b><span>Retired farmer</span></div></div>
+<div class="box"><p class="hd">Attributes</p><div class="cols"><div><div class="sph">Physical</div><div class="attr"><b>Might</b><div class="mod">+10</div></div><div class="attr"><b>Agility</b><div class="mod">0</div></div></div><div><div class="sph">Mental</div><div class="attr"><b>Intellect</b><div class="mod">0</div></div><div class="attr"><b>Awareness</b><div class="mod">+5</div></div></div><div><div class="sph">Personality</div><div class="attr"><b>Compassion</b><div class="mod">+5</div></div><div class="attr"><b>Conniving</b><div class="mod">&minus;5</div></div></div></div></div>
+<div class="box"><p class="hd">Skills <small>+ adds 5, 0 adds nothing, minus subtracts 5</small></p><div class="cols"><div><div class="sk"><span>Fight</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Move</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Survive</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Craft</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div></div><div><div class="sk"><span>Investigate</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Notice</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Persuade</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Perform</span><span class="pips"><span class="">+</span><span class="">0</span><span class="on">&minus;</span></span></div></div></div></div>
+<div class="box"><p class="hd">Anchors</p><div class="line"><b>Drive</b><span>Replant the town&#x27;s fields</span></div><div class="line"><b>Shadow</b><span>Stubborn as a fence post</span></div><div class="line"><b>Connection</b><span>His late wife&#x27;s garden</span></div></div>
+<div class="cols">
+<div class="box"><p class="hd">Health <small>30 + Might</small></p><div class="cols"><div><div class="sph">Max</div><div class="big">40</div></div><div><div class="sph">Now</div><div class="big"></div></div></div></div>
+<div class="box"><p class="hd">Fate <small>Start 3, max 5</small></p><div class="fate"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+<div class="box" style="flex:0.55"><p class="hd">Armor</p><div class="big">2</div></div>
+</div>
+<div class="cols"><div class="box"><p class="hd">Weapons</p><table><tr><th style="width:68%">Weapon</th><th>Damage</th></tr><tr><td>Pitchfork (medium)</td><td>8</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>
+<div class="box notes"><p class="hd">Gear, mutations and notes</p><p><b>Mutation: Leaf Skin.</b> In sunlight, get back 5 Health an hour and need no food.</p><p><b>Gear:</b> Canvas work coat (armor 2), seed packets, hand-crank radio, 50 feet of rope.</p></div></div>
+<div class="ref"><b>Roll:</b> d60 + attribute + skill against the DR (15, 25, 35, 45, 55). <b>Beat it by 10:</b> Success, and... <b>Meet it:</b> Success. <b>Miss by 1 to 9:</b> Success, but... <b>Miss by 10+:</b> Fail. <b>To hit:</b> DR 25 + target's Agility.</div>
+</section><div class="actions"><button type="button" class="btn btn-ghost printone" data-id="c1">&#x1F5A8; Print Hollis</button><a class="btn btn-primary" href="/d60/">&#x1F3B2; Roll for Hollis</a></div></div>
+<div class="sheetwrap"><section class="sheetpage sh filled" id="c2">
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="BUGS d60 logo, road sign option">
+<rect x="8" y="22" width="290" height="106" rx="12" fill="#2F4A3B" stroke="#F4EFE6" stroke-width="6"/>
+<circle cx="24" cy="118" r="9" fill="#8A3B1E"/><circle cx="34" cy="124" r="5" fill="#8A3B1E"/>
+<circle cx="250" cy="32" r="7" fill="#8A3B1E"/><circle cx="118" cy="126" r="4" fill="#8A3B1E"/>
+<circle cx="24" cy="38" r="4" fill="#CFC5B4"/><circle cx="24" cy="112" r="4" fill="#CFC5B4"/>
+<text x="148" y="110" text-anchor="middle" font-family="Anton" font-size="84" letter-spacing="4" fill="#F4EFE6">BUGS</text>
+<polygon points="380.2,88.5 366.8,111.8 343.5,125.2 316.5,125.2 293.2,111.8 279.8,88.5 279.8,61.5 293.2,38.2 316.5,24.8 343.5,24.8 366.8,38.2 380.2,61.5" fill="#F2A33A" stroke="#141310" stroke-width="6"/>
+<text x="330" y="91" text-anchor="middle" font-family="Anton" font-size="44" fill="#141310">d60</text>
+</svg><span class="lbl">CHARACTER SHEET</span></div>
+<div class="intro"><h2>Kiko Tran</h2><p class="tagl">Teen skateboard courier</p><p>Kiko is the fastest runner in town and makes sure everybody knows it. If a message has to get across town, Kiko gets it there.</p></div>
+<div class="box"><div class="cols"><div class="line"><b>Name</b><span>Kiko Tran</span></div><div class="line"><b>Player</b><span></span></div></div>
+<div class="line"><b>Concept</b><span>Teen skateboard courier</span></div></div>
+<div class="box"><p class="hd">Attributes</p><div class="cols"><div><div class="sph">Physical</div><div class="attr"><b>Might</b><div class="mod">&minus;5</div></div><div class="attr"><b>Agility</b><div class="mod">+10</div></div></div><div><div class="sph">Mental</div><div class="attr"><b>Intellect</b><div class="mod">0</div></div><div class="attr"><b>Awareness</b><div class="mod">+5</div></div></div><div><div class="sph">Personality</div><div class="attr"><b>Compassion</b><div class="mod">0</div></div><div class="attr"><b>Conniving</b><div class="mod">+5</div></div></div></div></div>
+<div class="box"><p class="hd">Skills <small>+ adds 5, 0 adds nothing, minus subtracts 5</small></p><div class="cols"><div><div class="sk"><span>Fight</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Move</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Survive</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Craft</span><span class="pips"><span class="">+</span><span class="">0</span><span class="on">&minus;</span></span></div></div><div><div class="sk"><span>Investigate</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Notice</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Persuade</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Perform</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div></div></div></div>
+<div class="box"><p class="hd">Anchors</p><div class="line"><b>Drive</b><span>Be the fastest runner in town</span></div><div class="line"><b>Shadow</b><span>Can&#x27;t resist showing off</span></div><div class="line"><b>Connection</b><span>Her crew of messengers</span></div></div>
+<div class="cols">
+<div class="box"><p class="hd">Health <small>30 + Might</small></p><div class="cols"><div><div class="sph">Max</div><div class="big">25</div></div><div><div class="sph">Now</div><div class="big"></div></div></div></div>
+<div class="box"><p class="hd">Fate <small>Start 3, max 5</small></p><div class="fate"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+<div class="box" style="flex:0.55"><p class="hd">Armor</p><div class="big">0</div></div>
+</div>
+<div class="cols"><div class="box"><p class="hd">Weapons</p><table><tr><th style="width:68%">Weapon</th><th>Damage</th></tr><tr><td>Skateboard (light)</td><td>5</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>
+<div class="box notes"><p class="hd">Gear, mutations and notes</p><p><b>Mutation: Ghost Step.</b> You make no sound when you move.</p><p><b>Gear:</b> Walkie-talkies, a bag of candy bars, two cans of spray paint.</p></div></div>
+<div class="ref"><b>Roll:</b> d60 + attribute + skill against the DR (15, 25, 35, 45, 55). <b>Beat it by 10:</b> Success, and... <b>Meet it:</b> Success. <b>Miss by 1 to 9:</b> Success, but... <b>Miss by 10+:</b> Fail. <b>To hit:</b> DR 25 + target's Agility.</div>
+</section><div class="actions"><button type="button" class="btn btn-ghost printone" data-id="c2">&#x1F5A8; Print Kiko</button><a class="btn btn-primary" href="/d60/">&#x1F3B2; Roll for Kiko</a></div></div>
+<div class="sheetwrap"><section class="sheetpage sh filled" id="c3">
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="BUGS d60 logo, road sign option">
+<rect x="8" y="22" width="290" height="106" rx="12" fill="#2F4A3B" stroke="#F4EFE6" stroke-width="6"/>
+<circle cx="24" cy="118" r="9" fill="#8A3B1E"/><circle cx="34" cy="124" r="5" fill="#8A3B1E"/>
+<circle cx="250" cy="32" r="7" fill="#8A3B1E"/><circle cx="118" cy="126" r="4" fill="#8A3B1E"/>
+<circle cx="24" cy="38" r="4" fill="#CFC5B4"/><circle cx="24" cy="112" r="4" fill="#CFC5B4"/>
+<text x="148" y="110" text-anchor="middle" font-family="Anton" font-size="84" letter-spacing="4" fill="#F4EFE6">BUGS</text>
+<polygon points="380.2,88.5 366.8,111.8 343.5,125.2 316.5,125.2 293.2,111.8 279.8,88.5 279.8,61.5 293.2,38.2 316.5,24.8 343.5,24.8 366.8,38.2 380.2,61.5" fill="#F2A33A" stroke="#141310" stroke-width="6"/>
+<text x="330" y="91" text-anchor="middle" font-family="Anton" font-size="44" fill="#141310">d60</text>
+</svg><span class="lbl">CHARACTER SHEET</span></div>
+<div class="intro"><h2>Dr. Ines Albright</h2><p class="tagl">High school science teacher</p><p>Ines has a theory about what happened, and a notebook full of proof. She&#x27;d rather solve the problem than shoot it.</p></div>
+<div class="box"><div class="cols"><div class="line"><b>Name</b><span>Dr. Ines Albright</span></div><div class="line"><b>Player</b><span></span></div></div>
+<div class="line"><b>Concept</b><span>High school science teacher</span></div></div>
+<div class="box"><p class="hd">Attributes</p><div class="cols"><div><div class="sph">Physical</div><div class="attr"><b>Might</b><div class="mod">&minus;5</div></div><div class="attr"><b>Agility</b><div class="mod">0</div></div></div><div><div class="sph">Mental</div><div class="attr"><b>Intellect</b><div class="mod">+10</div></div><div class="attr"><b>Awareness</b><div class="mod">+5</div></div></div><div><div class="sph">Personality</div><div class="attr"><b>Compassion</b><div class="mod">+5</div></div><div class="attr"><b>Conniving</b><div class="mod">0</div></div></div></div></div>
+<div class="box"><p class="hd">Skills <small>+ adds 5, 0 adds nothing, minus subtracts 5</small></p><div class="cols"><div><div class="sk"><span>Fight</span><span class="pips"><span class="">+</span><span class="">0</span><span class="on">&minus;</span></span></div><div class="sk"><span>Move</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Survive</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Craft</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div></div><div><div class="sk"><span>Investigate</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Notice</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Persuade</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Perform</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div></div></div>
+<div class="box"><p class="hd">Anchors</p><div class="line"><b>Drive</b><span>Figure out what caused all this</span></div><div class="line"><b>Shadow</b><span>Trusts experiments more than people</span></div><div class="line"><b>Connection</b><span>Her old students</span></div></div>
+<div class="cols">
+<div class="box"><p class="hd">Health <small>30 + Might</small></p><div class="cols"><div><div class="sph">Max</div><div class="big">25</div></div><div><div class="sph">Now</div><div class="big"></div></div></div></div>
+<div class="box"><p class="hd">Fate <small>Start 3, max 5</small></p><div class="fate"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+<div class="box" style="flex:0.55"><p class="hd">Armor</p><div class="big">0</div></div>
+</div>
+<div class="cols"><div class="box"><p class="hd">Weapons</p><table><tr><th style="width:68%">Weapon</th><th>Damage</th></tr><tr><td>Three road flares (fire)</td><td>5</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>
+<div class="box notes"><p class="hd">Gear, mutations and notes</p><p><b>Mutation: Static Touch.</b> A touch shocks for 5, full damage to drones and bots.</p><p><b>Gear:</b> Chemistry kit, notebook full of theories, gas mask.</p></div></div>
+<div class="ref"><b>Roll:</b> d60 + attribute + skill against the DR (15, 25, 35, 45, 55). <b>Beat it by 10:</b> Success, and... <b>Meet it:</b> Success. <b>Miss by 1 to 9:</b> Success, but... <b>Miss by 10+:</b> Fail. <b>To hit:</b> DR 25 + target's Agility.</div>
+</section><div class="actions"><button type="button" class="btn btn-ghost printone" data-id="c3">&#x1F5A8; Print Ines</button><a class="btn btn-primary" href="/d60/">&#x1F3B2; Roll for Ines</a></div></div>
+<div class="sheetwrap"><section class="sheetpage sh filled" id="c4">
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="BUGS d60 logo, road sign option">
+<rect x="8" y="22" width="290" height="106" rx="12" fill="#2F4A3B" stroke="#F4EFE6" stroke-width="6"/>
+<circle cx="24" cy="118" r="9" fill="#8A3B1E"/><circle cx="34" cy="124" r="5" fill="#8A3B1E"/>
+<circle cx="250" cy="32" r="7" fill="#8A3B1E"/><circle cx="118" cy="126" r="4" fill="#8A3B1E"/>
+<circle cx="24" cy="38" r="4" fill="#CFC5B4"/><circle cx="24" cy="112" r="4" fill="#CFC5B4"/>
+<text x="148" y="110" text-anchor="middle" font-family="Anton" font-size="84" letter-spacing="4" fill="#F4EFE6">BUGS</text>
+<polygon points="380.2,88.5 366.8,111.8 343.5,125.2 316.5,125.2 293.2,111.8 279.8,88.5 279.8,61.5 293.2,38.2 316.5,24.8 343.5,24.8 366.8,38.2 380.2,61.5" fill="#F2A33A" stroke="#141310" stroke-width="6"/>
+<text x="330" y="91" text-anchor="middle" font-family="Anton" font-size="44" fill="#141310">d60</text>
+</svg><span class="lbl">CHARACTER SHEET</span></div>
+<div class="intro"><h2>Boone &quot;Tank&quot; Wallace</h2><p class="tagl">Nightclub bouncer</p><p>Boone is built like a door and stands in front of trouble for a living. He&#x27;s gentle with the weak and very loud with everyone else.</p></div>
+<div class="box"><div class="cols"><div class="line"><b>Name</b><span>Boone &quot;Tank&quot; Wallace</span></div><div class="line"><b>Player</b><span></span></div></div>
+<div class="line"><b>Concept</b><span>Nightclub bouncer</span></div></div>
+<div class="box"><p class="hd">Attributes</p><div class="cols"><div><div class="sph">Physical</div><div class="attr"><b>Might</b><div class="mod">+10</div></div><div class="attr"><b>Agility</b><div class="mod">0</div></div></div><div><div class="sph">Mental</div><div class="attr"><b>Intellect</b><div class="mod">&minus;5</div></div><div class="attr"><b>Awareness</b><div class="mod">+5</div></div></div><div><div class="sph">Personality</div><div class="attr"><b>Compassion</b><div class="mod">0</div></div><div class="attr"><b>Conniving</b><div class="mod">+5</div></div></div></div></div>
+<div class="box"><p class="hd">Skills <small>+ adds 5, 0 adds nothing, minus subtracts 5</small></p><div class="cols"><div><div class="sk"><span>Fight</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Move</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Survive</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Craft</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div><div><div class="sk"><span>Investigate</span><span class="pips"><span class="">+</span><span class="">0</span><span class="on">&minus;</span></span></div><div class="sk"><span>Notice</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Persuade</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Perform</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div></div></div>
+<div class="box"><p class="hd">Anchors</p><div class="line"><b>Drive</b><span>Protect anyone weaker</span></div><div class="line"><b>Shadow</b><span>Can&#x27;t say no to a fight</span></div><div class="line"><b>Connection</b><span>The bar he used to guard</span></div></div>
+<div class="cols">
+<div class="box"><p class="hd">Health <small>30 + Might</small></p><div class="cols"><div><div class="sph">Max</div><div class="big">40</div></div><div><div class="sph">Now</div><div class="big"></div></div></div></div>
+<div class="box"><p class="hd">Fate <small>Start 3, max 5</small></p><div class="fate"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+<div class="box" style="flex:0.55"><p class="hd">Armor</p><div class="big">4</div></div>
+</div>
+<div class="cols"><div class="box"><p class="hd">Weapons</p><table><tr><th style="width:68%">Weapon</th><th>Damage</th></tr><tr><td>Sledgehammer (heavy)</td><td>12</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>
+<div class="box notes"><p class="hd">Gear, mutations and notes</p><p><b>Mutation: Bony Plates.</b> Armor 4, but a Snag on swimming.</p><p><b>Gear:</b> Flashlight, first aid kit, a ring of keys to every bar downtown.</p></div></div>
+<div class="ref"><b>Roll:</b> d60 + attribute + skill against the DR (15, 25, 35, 45, 55). <b>Beat it by 10:</b> Success, and... <b>Meet it:</b> Success. <b>Miss by 1 to 9:</b> Success, but... <b>Miss by 10+:</b> Fail. <b>To hit:</b> DR 25 + target's Agility.</div>
+</section><div class="actions"><button type="button" class="btn btn-ghost printone" data-id="c4">&#x1F5A8; Print Boone</button><a class="btn btn-primary" href="/d60/">&#x1F3B2; Roll for Boone</a></div></div>
+<div class="sheetwrap"><section class="sheetpage sh filled" id="c5">
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="BUGS d60 logo, road sign option">
+<rect x="8" y="22" width="290" height="106" rx="12" fill="#2F4A3B" stroke="#F4EFE6" stroke-width="6"/>
+<circle cx="24" cy="118" r="9" fill="#8A3B1E"/><circle cx="34" cy="124" r="5" fill="#8A3B1E"/>
+<circle cx="250" cy="32" r="7" fill="#8A3B1E"/><circle cx="118" cy="126" r="4" fill="#8A3B1E"/>
+<circle cx="24" cy="38" r="4" fill="#CFC5B4"/><circle cx="24" cy="112" r="4" fill="#CFC5B4"/>
+<text x="148" y="110" text-anchor="middle" font-family="Anton" font-size="84" letter-spacing="4" fill="#F4EFE6">BUGS</text>
+<polygon points="380.2,88.5 366.8,111.8 343.5,125.2 316.5,125.2 293.2,111.8 279.8,88.5 279.8,61.5 293.2,38.2 316.5,24.8 343.5,24.8 366.8,38.2 380.2,61.5" fill="#F2A33A" stroke="#141310" stroke-width="6"/>
+<text x="330" y="91" text-anchor="middle" font-family="Anton" font-size="44" fill="#141310">d60</text>
+</svg><span class="lbl">CHARACTER SHEET</span></div>
+<div class="intro"><h2>Sister Agnes Moyo</h2><p class="tagl">Retired nun</p><p>Sister Agnes turned the old chapel into a shelter and rings the bell when it&#x27;s safe. Monsters have learned to keep their distance from her.</p></div>
+<div class="box"><div class="cols"><div class="line"><b>Name</b><span>Sister Agnes Moyo</span></div><div class="line"><b>Player</b><span></span></div></div>
+<div class="line"><b>Concept</b><span>Retired nun</span></div></div>
+<div class="box"><p class="hd">Attributes</p><div class="cols"><div><div class="sph">Physical</div><div class="attr"><b>Might</b><div class="mod">+5</div></div><div class="attr"><b>Agility</b><div class="mod">0</div></div></div><div><div class="sph">Mental</div><div class="attr"><b>Intellect</b><div class="mod">0</div></div><div class="attr"><b>Awareness</b><div class="mod">+5</div></div></div><div><div class="sph">Personality</div><div class="attr"><b>Compassion</b><div class="mod">+10</div></div><div class="attr"><b>Conniving</b><div class="mod">&minus;5</div></div></div></div></div>
+<div class="box"><p class="hd">Skills <small>+ adds 5, 0 adds nothing, minus subtracts 5</small></p><div class="cols"><div><div class="sk"><span>Fight</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Move</span><span class="pips"><span class="">+</span><span class="">0</span><span class="on">&minus;</span></span></div><div class="sk"><span>Survive</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Craft</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div><div><div class="sk"><span>Investigate</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Notice</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Persuade</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Perform</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div></div></div>
+<div class="box"><p class="hd">Anchors</p><div class="line"><b>Drive</b><span>Keep the chapel open as a shelter</span></div><div class="line"><b>Shadow</b><span>Blames herself for the ones she couldn&#x27;t save</span></div><div class="line"><b>Connection</b><span>The bell in the tower</span></div></div>
+<div class="cols">
+<div class="box"><p class="hd">Health <small>30 + Might</small></p><div class="cols"><div><div class="sph">Max</div><div class="big">35</div></div><div><div class="sph">Now</div><div class="big"></div></div></div></div>
+<div class="box"><p class="hd">Fate <small>Start 3, max 5</small></p><div class="fate"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+<div class="box" style="flex:0.55"><p class="hd">Armor</p><div class="big">0</div></div>
+</div>
+<div class="cols"><div class="box"><p class="hd">Weapons</p><table><tr><th style="width:68%">Weapon</th><th>Damage</th></tr><tr><td>Oak walking staff (medium)</td><td>8</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>
+<div class="box notes"><p class="hd">Gear, mutations and notes</p><p><b>Mutation: Fear Scent.</b> Once per fight, one group of foes rolls to flee right away.</p><p><b>Gear:</b> First aid kit, box of candles, the chapel key.</p></div></div>
+<div class="ref"><b>Roll:</b> d60 + attribute + skill against the DR (15, 25, 35, 45, 55). <b>Beat it by 10:</b> Success, and... <b>Meet it:</b> Success. <b>Miss by 1 to 9:</b> Success, but... <b>Miss by 10+:</b> Fail. <b>To hit:</b> DR 25 + target's Agility.</div>
+</section><div class="actions"><button type="button" class="btn btn-ghost printone" data-id="c5">&#x1F5A8; Print Agnes</button><a class="btn btn-primary" href="/d60/">&#x1F3B2; Roll for Agnes</a></div></div>
+<div class="sheetwrap"><section class="sheetpage sh filled" id="c6">
+<div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 150" role="img" aria-label="BUGS d60 logo, road sign option">
+<rect x="8" y="22" width="290" height="106" rx="12" fill="#2F4A3B" stroke="#F4EFE6" stroke-width="6"/>
+<circle cx="24" cy="118" r="9" fill="#8A3B1E"/><circle cx="34" cy="124" r="5" fill="#8A3B1E"/>
+<circle cx="250" cy="32" r="7" fill="#8A3B1E"/><circle cx="118" cy="126" r="4" fill="#8A3B1E"/>
+<circle cx="24" cy="38" r="4" fill="#CFC5B4"/><circle cx="24" cy="112" r="4" fill="#CFC5B4"/>
+<text x="148" y="110" text-anchor="middle" font-family="Anton" font-size="84" letter-spacing="4" fill="#F4EFE6">BUGS</text>
+<polygon points="380.2,88.5 366.8,111.8 343.5,125.2 316.5,125.2 293.2,111.8 279.8,88.5 279.8,61.5 293.2,38.2 316.5,24.8 343.5,24.8 366.8,38.2 380.2,61.5" fill="#F2A33A" stroke="#141310" stroke-width="6"/>
+<text x="330" y="91" text-anchor="middle" font-family="Anton" font-size="44" fill="#141310">d60</text>
+</svg><span class="lbl">CHARACTER SHEET</span></div>
+<div class="intro"><h2>Rico &quot;Rat King&quot; Vance</h2><p class="tagl">City sewer worker</p><p>Rico knows every tunnel under town, and the rats know him. He&#x27;s more at home in the dark than anyone you&#x27;ll meet.</p></div>
+<div class="box"><div class="cols"><div class="line"><b>Name</b><span>Rico &quot;Rat King&quot; Vance</span></div><div class="line"><b>Player</b><span></span></div></div>
+<div class="line"><b>Concept</b><span>City sewer worker</span></div></div>
+<div class="box"><p class="hd">Attributes</p><div class="cols"><div><div class="sph">Physical</div><div class="attr"><b>Might</b><div class="mod">0</div></div><div class="attr"><b>Agility</b><div class="mod">+5</div></div></div><div><div class="sph">Mental</div><div class="attr"><b>Intellect</b><div class="mod">0</div></div><div class="attr"><b>Awareness</b><div class="mod">+10</div></div></div><div><div class="sph">Personality</div><div class="attr"><b>Compassion</b><div class="mod">&minus;5</div></div><div class="attr"><b>Conniving</b><div class="mod">+5</div></div></div></div></div>
+<div class="box"><p class="hd">Skills <small>+ adds 5, 0 adds nothing, minus subtracts 5</small></p><div class="cols"><div><div class="sk"><span>Fight</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Move</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Survive</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Craft</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div><div><div class="sk"><span>Investigate</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Notice</span><span class="pips"><span class="on">+</span><span class="">0</span><span class="">&minus;</span></span></div><div class="sk"><span>Persuade</span><span class="pips"><span class="">+</span><span class="">0</span><span class="on">&minus;</span></span></div><div class="sk"><span>Perform</span><span class="pips"><span class="">+</span><span class="on">0</span><span class="">&minus;</span></span></div></div></div></div>
+<div class="box"><p class="hd">Anchors</p><div class="line"><b>Drive</b><span>Map every tunnel under town</span></div><div class="line"><b>Shadow</b><span>More at ease with rats than people</span></div><div class="line"><b>Connection</b><span>Duchess, a giant white rat</span></div></div>
+<div class="cols">
+<div class="box"><p class="hd">Health <small>30 + Might</small></p><div class="cols"><div><div class="sph">Max</div><div class="big">30</div></div><div><div class="sph">Now</div><div class="big"></div></div></div></div>
+<div class="box"><p class="hd">Fate <small>Start 3, max 5</small></p><div class="fate"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+<div class="box" style="flex:0.55"><p class="hd">Armor</p><div class="big">2</div></div>
+</div>
+<div class="cols"><div class="box"><p class="hd">Weapons</p><table><tr><th style="width:68%">Weapon</th><th>Damage</th></tr><tr><td>Crowbar (medium; Edge to force doors)</td><td>8</td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>
+<div class="box notes"><p class="hd">Gear, mutations and notes</p><p><b>Mutation: Rat Tongue.</b> Talk to rats. Compassion DR 35 makes a rat swarm leave you alone.</p><p><b>Gear:</b> Rubber waders (armor 2), headlamp, gas mask, hand-drawn tunnel map.</p></div></div>
+<div class="ref"><b>Roll:</b> d60 + attribute + skill against the DR (15, 25, 35, 45, 55). <b>Beat it by 10:</b> Success, and... <b>Meet it:</b> Success. <b>Miss by 1 to 9:</b> Success, but... <b>Miss by 10+:</b> Fail. <b>To hit:</b> DR 25 + target's Agility.</div>
+</section><div class="actions"><button type="button" class="btn btn-ghost printone" data-id="c6">&#x1F5A8; Print Rico</button><a class="btn btn-primary" href="/d60/">&#x1F3B2; Roll for Rico</a></div></div>
+</div>
 <section class="offer" aria-label="Free adventure">
   <h2>Free adventure: A Day at the Beach</h2>
   <p>Sign up free on Oasis19 and get A Day at the Beach, a pick-up-and-play mini adventure for BUGS d60, with six more survivors ready to play.</p>
@@ -88,174 +287,16 @@ footer a{color:var(--ink3)}
   <a href="/d60/">d60 Roller</a> &middot; <a href="/">Oasis19</a> &middot; <a href="/community/terms.html">Terms</a> &middot; <a href="/community/privacy.html">Privacy</a>
 </footer>
 </div>
-<script type="application/json" id="chars">
-[
- {
-  "name": "Hollis Grange",
-  "concept": "Retired farmer who refuses to let the fields die.",
-  "attributes": {
-   "Might": 10,
-   "Agility": 0,
-   "Intellect": 0,
-   "Awareness": 5,
-   "Compassion": 5,
-   "Conniving": -5
-  },
-  "health": 40,
-  "armor": "2 (canvas work coat)",
-  "fate": 3,
-  "mutation": "Leaf Skin. In sunlight, he gets back 5 Health an hour and needs no food.",
-  "skills": "Survive +, Craft +, Fight +, Perform minus",
-  "weapons": "Pitchfork (medium, 8)",
-  "gear": "Seed packets, hand-crank radio, 50 feet of rope",
-  "drive": "Replant the town's fields.",
-  "shadow": "Stubborn as a fence post.",
-  "connection": "His late wife's garden."
- },
- {
-  "name": "Kiko Tran",
-  "concept": "Teen skateboard courier, fastest runner in town.",
-  "attributes": {
-   "Might": -5,
-   "Agility": 10,
-   "Intellect": 0,
-   "Awareness": 5,
-   "Compassion": 0,
-   "Conniving": 5
-  },
-  "health": 25,
-  "armor": "",
-  "fate": 3,
-  "mutation": "Ghost Step. She makes no sound when she moves.",
-  "skills": "Move +, Notice +, Perform +, Craft minus",
-  "weapons": "Skateboard (light, 5)",
-  "gear": "Walkie-talkies, a bag of candy bars, two cans of spray paint",
-  "drive": "Be the fastest runner in town.",
-  "shadow": "Can't resist showing off.",
-  "connection": "Her crew of messengers."
- },
- {
-  "name": "Dr. Ines Albright",
-  "concept": "High school science teacher with a theory about what happened.",
-  "attributes": {
-   "Might": -5,
-   "Agility": 0,
-   "Intellect": 10,
-   "Awareness": 5,
-   "Compassion": 5,
-   "Conniving": 0
-  },
-  "health": 25,
-  "armor": "",
-  "fate": 3,
-  "mutation": "Static Touch. A touch shocks for 5, full damage to drones and bots.",
-  "skills": "Investigate +, Craft +, Persuade +, Fight minus",
-  "weapons": "Three road flares (light, 5, fire)",
-  "gear": "Chemistry kit, notebook full of theories, gas mask",
-  "drive": "Figure out what caused all this.",
-  "shadow": "Trusts experiments more than people.",
-  "connection": "Her old students."
- },
- {
-  "name": "Boone \"Tank\" Wallace",
-  "concept": "Nightclub bouncer built like a door.",
-  "attributes": {
-   "Might": 10,
-   "Agility": 0,
-   "Intellect": -5,
-   "Awareness": 5,
-   "Compassion": 0,
-   "Conniving": 5
-  },
-  "health": 40,
-  "armor": "4 (Bony Plates)",
-  "fate": 3,
-  "mutation": "Bony Plates. Armor 4, but a Snag on swimming.",
-  "skills": "Fight +, Persuade +, Notice +, Investigate minus",
-  "weapons": "Sledgehammer (heavy, 12)",
-  "gear": "Flashlight, first aid kit, a ring of keys to every bar downtown",
-  "drive": "Protect anyone weaker.",
-  "shadow": "Can't say no to a fight.",
-  "connection": "The bar he used to guard."
- },
- {
-  "name": "Sister Agnes Moyo",
-  "concept": "Retired nun who turned the chapel into a shelter.",
-  "attributes": {
-   "Might": 5,
-   "Agility": 0,
-   "Intellect": 0,
-   "Awareness": 5,
-   "Compassion": 10,
-   "Conniving": -5
-  },
-  "health": 35,
-  "armor": "",
-  "fate": 3,
-  "mutation": "Fear Scent. Once per fight, one group of foes rolls to flee right away.",
-  "skills": "Persuade +, Survive +, Notice +, Move minus",
-  "weapons": "Oak walking staff (medium, 8)",
-  "gear": "First aid kit, box of candles, the chapel key",
-  "drive": "Keep the chapel open as a shelter.",
-  "shadow": "Blames herself for the ones she couldn't save.",
-  "connection": "The bell in the tower."
- },
- {
-  "name": "Rico \"Rat King\" Vance",
-  "concept": "City sewer worker who knows every tunnel under town.",
-  "attributes": {
-   "Might": 0,
-   "Agility": 5,
-   "Intellect": 0,
-   "Awareness": 10,
-   "Compassion": -5,
-   "Conniving": 5
-  },
-  "health": 30,
-  "armor": "2 (rubber waders)",
-  "fate": 3,
-  "mutation": "Rat Tongue. He talks to rats. Compassion DR 35 makes a rat swarm leave him alone (with his minus 5, that's hard).",
-  "skills": "Survive +, Notice +, Move +, Persuade minus",
-  "weapons": "Crowbar (medium, 8; Edge to force doors)",
-  "gear": "Headlamp, gas mask, hand-drawn tunnel map",
-  "drive": "Map every tunnel under town.",
-  "shadow": "More at ease with rats than people.",
-  "connection": "Duchess, a giant white rat."
- }
-]
-</script>
 <script>
 (function () {
   'use strict';
-  var chars = JSON.parse(document.getElementById('chars').textContent);
-  var ATTS = ['Might', 'Agility', 'Intellect', 'Awareness', 'Compassion', 'Conniving'];
-  function t(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function sign(n) { n = +n || 0; return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
-  var picker = document.getElementById('picker'), box = document.getElementById('sheets');
-  chars.forEach(function (c, i) {
-    var id = 'c' + (i + 1);
-    var a = t('a'); a.href = '#' + id; a.textContent = c.name; a.appendChild(t('small', null, c.concept)); picker.appendChild(a);
-    var s = t('article', 'sheet'); s.id = id;
-    s.appendChild(t('h2', null, c.name));
-    s.appendChild(t('p', 'concept', c.concept));
-    var g = t('div', 'grid');
-    ATTS.forEach(function (k) { var d = t('div', 'att'); d.appendChild(t('b', null, sign((c.attributes || {})[k]))); d.appendChild(t('span', null, k)); g.appendChild(d); });
-    s.appendChild(g);
-    var st = t('div', 'stats');
-    [['Health', c.health], ['Armor', c.armor], ['Fate Points', c.fate]].forEach(function (p) { if (p[1] != null && p[1] !== '') st.appendChild(t('div', null, p[0] + ': ' + p[1])); });
-    s.appendChild(st);
-    if (c.mutation) { var m = t('div', 'mut'); var mb = t('b', null, 'Mutation: '); m.appendChild(mb); m.appendChild(document.createTextNode(c.mutation)); s.appendChild(m); }
-    var dl = t('dl');
-    [['Skills', c.skills], ['Drive', c.drive], ['Shadow', c.shadow], ['Connection', c.connection], ['Weapons', c.weapons], ['Gear', c.gear], ['How to play', c.tip]].forEach(function (p) {
-      if (!p[1]) return; dl.appendChild(t('dt', null, p[0])); dl.appendChild(t('dd', null, Array.isArray(p[1]) ? p[1].join(', ') : p[1]));
-    });
-    s.appendChild(dl);
-    var act = t('div', 'actions');
-    var pr = t('button', 'btn btn-ghost', '\u{1F5A8} Print this one'); pr.type = 'button';
-    pr.onclick = function () { document.querySelectorAll('.sheet').forEach(function (x) { x.classList.toggle('solo-hide', x !== s); }); window.print(); document.querySelectorAll('.sheet').forEach(function (x) { x.classList.remove('solo-hide'); }); };
-    var roll = t('a', 'btn btn-primary', '\u{1F3B2} Roll for ' + c.name.replace(/^(Dr\.|Sister)\s+/, '').split(' ')[0]); roll.href = '/d60/';
-    act.appendChild(pr); act.appendChild(roll); s.appendChild(act);
-    box.appendChild(s);
+  document.querySelectorAll('.printone').forEach(function (b) {
+    b.onclick = function () {
+      var id = b.getAttribute('data-id');
+      document.querySelectorAll('.sheetwrap').forEach(function (w) { w.classList.toggle('solo-hide', !w.querySelector('#' + id)); });
+      window.print();
+      setTimeout(function () { document.querySelectorAll('.sheetwrap').forEach(function (w) { w.classList.remove('solo-hide'); }); }, 500);
+    };
   });
   document.getElementById('printAll').onclick = function () { window.print(); };
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/d60/sw.js', { scope: '/d60/' }).catch(function () {});
