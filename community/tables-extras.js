@@ -1364,3 +1364,25 @@ X.init = function () {
   function start() { obs.observe(document.body, { childList: true, subtree: true }); document.querySelectorAll('.dice-tray').forEach(enhance); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
+
+/* Public game tables 2026-12-12: the Start a game table form in tables.js calls create_oasis, which a public
+   table fails (public oases must pick a category). While that form is open, send it to create_game_table,
+   which makes the table directly. Undo: delete this block. */
+(function () {
+  'use strict';
+  if (typeof sb === 'undefined' || !sb || typeof sb.rpc !== 'function' || sb.__o19TablePatch) return;
+  sb.__o19TablePatch = true;
+  var base = sb.rpc.bind(sb);
+  function tableFormOpen() {
+    var root = document.getElementById('modalRoot'); if (!root) return false;
+    return Array.prototype.some.call(root.querySelectorAll('h3'), function (x) { return (x.textContent || '').trim() === 'Start a game table'; });
+  }
+  sb.rpc = function (fn, args, opts) {
+    if (fn === 'create_oasis' && args && tableFormOpen()) {
+      var seatsSel = document.querySelector('#modalRoot select');
+      var seats = seatsSel ? parseInt(seatsSel.value, 10) || 5 : 5;
+      return base('create_game_table', { p_name: args.p_name, p_description: args.p_description, p_emoji: args.p_emoji, p_color: args.p_color, p_private: !!args.p_private, p_seats: seats }, opts);
+    }
+    return base(fn, args, opts);
+  };
+})();
