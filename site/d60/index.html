@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free d60 Dice Roller for BUGS d60 | Oasis19</title>
+<meta name="description" content="Roll a 60-sided die online for free, no sign-in needed. Edge and Snag rolls, modifiers, Difficulty Ratings and results for the BUGS d60 roleplaying game.">
+<link rel="canonical" href="https://oasis19.com/d60/">
+<link rel="icon" href="/images/logo-v2.png">
+<meta name="theme-color" content="#5B2FBE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oasis19">
+<meta property="og:title" content="Free d60 Dice Roller | Oasis19">
+<meta property="og:description" content="Roll a 60-sided die on your phone. Edge, Snag, modifiers and Difficulty Ratings for BUGS d60. Free, no sign-in.">
+<meta property="og:url" content="https://oasis19.com/d60/">
+<meta property="og:image" content="https://oasis19.com/images/logo-v2.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"d60 Dice Roller","url":"https://oasis19.com/d60/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Oasis19","url":"https://oasis19.com/"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--purple:#5B2FBE;--purple-dk:#3E1F94;--purple-tint:#f1ebff;--orange:#E8620A;--gold:#FFD36B;--ink:#1d1036;--ink2:#4a4166;--ink3:#6b6485;--line:#e6e0f5;--bg:#f6f4fb;--good:#17693a;--good-bg:#dcf7e6;--warn:#8a4b00;--warn-bg:#fff1d6;--bad:#a1192e;--bad-bg:#fde3e7}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--purple)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.15rem}
+.brand img{width:34px;height:34px;border-radius:8px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 4px 14px rgba(91,47,190,.3)}
+.btn-primary:hover{background:var(--purple-dk)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-ghost{background:#fff;color:var(--purple);border:1px solid #d9d0f2}
+h1{font-size:1.75rem;line-height:1.2;margin:6px 0 4px}
+.sub{color:var(--ink3);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(29,16,54,.04)}
+.lbl{font-size:.8rem;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.seg button{flex:1 1 0;min-width:84px;min-height:46px;border:1px solid #d9d0f2;background:#fff;border-radius:12px;font:inherit;cursor:pointer;color:var(--ink);padding:6px 8px;line-height:1.2}
+.seg button small{display:block;font-size:.72rem;color:var(--ink3)}
+.seg button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.seg button[aria-pressed=true] small{color:#e5dcff}
+.dr button{min-width:64px}
+.modrow{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.modrow button{width:48px;height:46px;border-radius:12px;border:1px solid #d9d0f2;background:#fff;font:inherit;font-size:1.3rem;font-weight:700;cursor:pointer;color:var(--purple)}
+.modrow output{min-width:72px;text-align:center;font-size:1.5rem;font-weight:800}
+.modrow .hint{font-size:.8rem;color:var(--ink3)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.die-btn{width:min(62vw,230px);aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;position:relative;color:#3a2410;font:inherit;
+ background:radial-gradient(circle at 35% 30%,#fff6dc 0 12%,transparent 13%),conic-gradient(from 18deg,#ffd36b,#f5b83a,#ffd36b,#f3a91f,#ffd36b,#f5b83a,#ffd36b,#f3a91f,#ffd36b,#f5b83a,#ffd36b);
+ box-shadow:inset 0 -10px 22px rgba(122,75,36,.35),inset 0 8px 18px rgba(255,255,255,.55),0 10px 26px rgba(91,47,190,.28);transition:transform .15s}
+.die-btn:active{transform:scale(.97)}
+.die-btn:focus-visible{outline:4px solid var(--purple);outline-offset:4px}
+.die-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.die-n{font-size:clamp(3rem,15vw,4.6rem);font-weight:900;line-height:1;letter-spacing:-.02em}
+.die-cap{font-size:.85rem;font-weight:700;opacity:.75;margin-top:4px}
+.rolling .die-btn{animation:wob .55s ease-out}
+@keyframes wob{0%{transform:rotate(-160deg) scale(.85)}70%{transform:rotate(12deg) scale(1.04)}100%{transform:rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.rolling .die-btn{animation:none}}
+.pair{display:flex;gap:10px;justify-content:center;min-height:30px}
+.pd{min-width:52px;padding:4px 10px;border-radius:10px;background:#f4f0fb;font-weight:800;text-align:center;color:var(--ink3);text-decoration:line-through}
+.pd.kept{background:var(--gold);color:#3a2410;text-decoration:none}
+.total{font-size:1.05rem;color:var(--ink2);text-align:center;min-height:1.6em}
+.total b{font-size:1.5rem;color:var(--ink)}
+.band{width:100%;border-radius:14px;padding:12px 14px;text-align:center;min-height:56px}
+.band strong{display:block;font-size:1.25rem}
+.band.and{background:var(--good-bg);color:var(--good)}
+.band.ok{background:#e3f0ff;color:#174a8c}
+.band.but{background:var(--warn-bg);color:var(--warn)}
+.band.fail{background:var(--bad-bg);color:var(--bad)}
+.band.none{background:#f4f0fb;color:var(--ink2)}
+.nat{font-weight:700;color:var(--orange);text-align:center;min-height:1.4em}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0ecf8;font-size:.9rem}
+.hist li:last-child{border-bottom:0}
+.hist .t{font-weight:800;min-width:40px;text-align:right}
+.hist .d{color:var(--ink3)}
+.histhead{display:flex;justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:0;color:var(--purple);font:inherit;cursor:pointer;text-decoration:underline;padding:4px}
+.offer{background:linear-gradient(135deg,#1e64dc,#5B2FBE 55%,#E8620A);color:#fff;border:0}
+.offer h2{margin:0 0 6px;font-size:1.3rem}
+.offer p{margin:0 0 12px}
+.offer .btn{background:#fff;color:var(--purple)}
+.offer .fine{font-size:.82rem;opacity:.9;margin:10px 0 0}
+h2{font-size:1.2rem;margin:0 0 10px}
+ol.steps{margin:0 0 12px;padding-left:22px}
+ol.steps li{margin:0 0 6px}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--purple-tint);border-radius:14px;padding:14px}
+.qrbox svg{width:150px;height:150px;border-radius:8px;flex:none;background:#fff}
+.qrbox p{margin:0 0 6px;flex:1 1 220px}
+table.res{width:100%;border-collapse:collapse;font-size:.92rem}
+table.res th,table.res td{text-align:left;padding:8px 6px;border-bottom:1px solid #f0ecf8;vertical-align:top}
+table.res th{font-size:.78rem;color:var(--ink3);text-transform:uppercase}
+footer{color:var(--ink3);font-size:.85rem;padding:10px 0 40px;text-align:center}
+footer a{color:var(--ink3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/"><img src="/images/logo-v2.png" alt="">Oasis19</a>
+  <a class="btn btn-primary" href="/community/">Sign up free</a>
+</header>
+
+<h1>Free d60 Dice Roller</h1>
+<p class="sub">Roll a 60-sided die for BUGS d60, the Bondap Universal Gaming System. Free, on any phone, no sign-in.</p>
+
+<section class="card" aria-label="Roller">
+  <p class="lbl">How are you rolling?</p>
+  <div class="seg" id="mode">
+    <button type="button" data-m="normal" aria-pressed="true">Normal<small>one die</small></button>
+    <button type="button" data-m="edge" aria-pressed="false">Edge<small>two, keep higher</small></button>
+    <button type="button" data-m="snag" aria-pressed="false">Snag<small>two, keep lower</small></button>
+  </div>
+  <p class="lbl" id="modlbl">Modifier (attribute + skill)</p>
+  <div class="modrow">
+    <button type="button" id="modDn" aria-label="Lower modifier by 5">&minus;</button>
+    <output id="mod" aria-labelledby="modlbl">0</output>
+    <button type="button" id="modUp" aria-label="Raise modifier by 5">+</button>
+    <span class="hint">Steps of 5</span>
+  </div>
+  <p class="lbl">Difficulty Rating (DR)</p>
+  <div class="seg dr" id="dr">
+    <button type="button" data-dr="0" aria-pressed="true">None<small>just roll</small></button>
+    <button type="button" data-dr="15" aria-pressed="false">15<small>Trivial</small></button>
+    <button type="button" data-dr="25" aria-pressed="false">25<small>Easy</small></button>
+    <button type="button" data-dr="35" aria-pressed="false">35<small>Moderate</small></button>
+    <button type="button" data-dr="45" aria-pressed="false">45<small>Hard</small></button>
+    <button type="button" data-dr="55" aria-pressed="false">55<small>Extreme</small></button>
+  </div>
+  <div class="stage" id="stage">
+    <button type="button" class="die-btn" id="roll" aria-label="Roll the d60">
+      <span class="die-face"><span class="die-n" id="dieN">d60</span><span class="die-cap" id="dieCap">Tap to roll</span></span>
+    </button>
+    <div class="pair" id="pair"></div>
+    <div class="total" id="total" aria-live="polite"></div>
+    <div class="nat" id="nat"></div>
+    <div class="band none" id="band"><strong>Ready</strong>Pick a DR to see Success or Fail, or just roll.</div>
+  </div>
+</section>
+
+<section class="card" aria-label="Roll history">
+  <div class="histhead"><h2>Last rolls</h2><button type="button" class="linkbtn" id="clear">Clear</button></div>
+  <ul class="hist" id="hist"><li class="d">No rolls yet.</li></ul>
+</section>
+
+<section class="card offer" aria-label="Free adventure">
+  <h2>Free adventure: A Day at the Beach</h2>
+  <p>Sign up free on Oasis19 and get <b>A Day at the Beach</b>, a pick-up-and-play mini adventure for BUGS d60. Six mutant survivors, one day on Manhattan Beach, California, and something huge waiting at sunset. No prep for the Guide.</p>
+  <p>Members also get this d60 roller inside The Castle, where you can start a game table and play with friends.</p>
+  <a class="btn" href="/community/">Sign up free and get the adventure</a>
+  <p class="fine">Oasis19 has no algorithm. Your information isn't sold, and you aren't tracked.</p>
+</section>
+
+<section class="card" aria-label="How to use">
+  <h2>How to use the roller</h2>
+  <ol class="steps">
+    <li><b>Pick how you're rolling.</b> Normal rolls one die. Edge rolls two and keeps the higher. Snag rolls two and keeps the lower.</li>
+    <li><b>Set your modifier.</b> Add your attribute and your skill, like +10 Might and +5 for a trained skill makes +15.</li>
+    <li><b>Pick the DR</b> the Guide called, from 15 (Trivial) to 55 (Extreme). Leave it on None to just roll.</li>
+    <li><b>Tap the die.</b> You'll see what you rolled, your total and the result.</li>
+    <li><b>Natural 1 or 60</b> counts only on the die you keep, and it shows in orange.</li>
+  </ol>
+  <div class="qrbox">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for oasis19.com/d60"><rect width="29" height="29" fill="#fff"/><path fill="#1d1036" d="M2 2h7v1h-7zM10 2h5v1h-5zM16 2h1v1h-1zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h3v1h-3zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM15 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM2 10h1v1h-1zM5 10h7v1h-7zM18 10h2v1h-2zM22 10h1v1h-1zM24 10h3v1h-3zM5 11h3v1h-3zM10 11h2v1h-2zM13 11h1v1h-1zM15 11h4v1h-4zM21 11h5v1h-5zM2 12h2v1h-2zM6 12h4v1h-4zM11 12h3v1h-3zM15 12h1v1h-1zM17 12h5v1h-5zM23 12h1v1h-1zM26 12h1v1h-1zM2 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h7v1h-7zM4 14h1v1h-1zM6 14h3v1h-3zM10 14h1v1h-1zM13 14h1v1h-1zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h2v1h-2zM10 15h3v1h-3zM14 15h4v1h-4zM19 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h4v1h-4zM7 16h3v1h-3zM15 16h3v1h-3zM20 16h1v1h-1zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h2v1h-2zM21 17h1v1h-1zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h11v1h-11zM24 18h2v1h-2zM10 19h4v1h-4zM16 19h3v1h-3zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM14 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM17 22h6v1h-6zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h2v1h-2zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM13 24h1v1h-1zM16 24h2v1h-2zM19 24h1v1h-1zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h3v1h-3zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg>
+    <p><b>Playing at a table?</b> Everyone points their phone camera at this code to open the roller. Each player rolls on their own phone. Tip: add it to your home screen so it opens like an app.<br><a href="https://oasis19.com/d60/">oasis19.com/d60</a></p>
+  </div>
+</section>
+
+<section class="card" aria-label="Reading the result">
+  <h2>Reading the result</h2>
+  <table class="res">
+    <thead><tr><th>Your total</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Beats the DR by 10 or more</td><td><b>Success, and...</b> You succeed, plus a bonus.</td></tr>
+      <tr><td>Meets or beats the DR</td><td><b>Success.</b> You do what you set out to do.</td></tr>
+      <tr><td>Misses the DR by 1 to 9</td><td><b>Success, but...</b> You get it, at a cost. The Guide adds a twist.</td></tr>
+      <tr><td>Misses the DR by 10 or more</td><td><b>Fail.</b> It doesn't work, and the situation changes.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Natural 1:</b> something goes wrong, whatever your total. It's never better than "Success, but..."<br><b>Natural 60:</b> the best result the scene allows, whatever your total.</p>
+</section>
+
+<section class="card" aria-label="Why a d60">
+  <h2>Why a d60?</h2>
+  <p>The Sumerians counted in sixties. That's why a minute has 60 seconds, an hour has 60 minutes, and a circle has 360 degrees. A 60-sided die is big enough to handle everything a game needs, and small enough to stay a single, easy number to read.</p>
+  <p>BUGS sits between number-heavy games and rules-light story games. Tomb raiders, wasteland scavengers, starship crews and small-town mysteries all run on the same roll. BUGS d60 is from Bondap Games.</p>
+</section>
+
+<footer>
+  <a href="/">Oasis19</a> &middot; <a href="/community/">Join free</a> &middot; <a href="/community/terms.html">Terms</a> &middot; <a href="/community/privacy.html">Privacy</a> &middot; <a href="/community/accessibility.html">Accessibility</a>
+</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var el = function (id) { return document.getElementById(id); };
+  var state = { mode: 'normal', mod: 0, dr: 0 };
+  var KEY = 'o19_d60_v1';
+  var hist = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (saved.s) { state.mode = saved.s.mode || 'normal'; state.mod = +saved.s.mod || 0; state.dr = +saved.s.dr || 0; }
+    hist = saved.h || [];
+  } catch (e) {}
+
+  // Fair roll from 1 to 60 using the browser's cryptographic random numbers (no bias).
+  function d60() {
+    var a = new Uint32Array(1), lim = Math.floor(4294967296 / 60) * 60, v;
+    do { crypto.getRandomValues(a); v = a[0]; } while (v >= lim);
+    return (v % 60) + 1;
+  }
+  function sign(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ s: state, h: hist.slice(0, 12) })); } catch (e) {} }
+
+  function paint() {
+    document.querySelectorAll('#mode button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === state.mode)); });
+    document.querySelectorAll('#dr button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.dr === state.dr)); });
+    el('mod').textContent = sign(state.mod);
+  }
+  el('mode').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; state.mode = b.dataset.m; paint(); save(); });
+  el('dr').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; state.dr = +b.dataset.dr; paint(); save(); });
+  el('modUp').onclick = function () { state.mod = Math.min(40, state.mod + 5); paint(); save(); };
+  el('modDn').onclick = function () { state.mod = Math.max(-20, state.mod - 5); paint(); save(); };
+
+  var BANDS = {
+    and: ['Success, and...', 'You succeed, plus a bonus.'],
+    ok: ['Success', 'You do what you set out to do.'],
+    but: ['Success, but...', 'You get it, at a cost. The Guide adds a twist.'],
+    fail: ['Fail', "It doesn't work, and the situation changes."]
+  };
+  function bandFor(total, dr, kept) {
+    if (kept === 60) return { k: 'and', t: 'Natural 60!', d: 'The best result the scene allows.' };
+    if (!dr) return null;
+    var diff = total - dr, k = diff >= 10 ? 'and' : diff >= 0 ? 'ok' : diff >= -9 ? 'but' : 'fail';
+    if (kept === 1 && (k === 'and' || k === 'ok')) k = 'but';
+    return { k: k, t: BANDS[k][0], d: BANDS[k][1] };
+  }
+  function setBand(cls, title, text) {
+    var band = el('band'); band.className = 'band ' + cls; band.textContent = '';
+    var s = document.createElement('strong'); s.textContent = title; band.appendChild(s);
+    band.appendChild(document.createTextNode(text));
+  }
+
+  function renderHist() {
+    var ul = el('hist'); ul.textContent = '';
+    if (!hist.length) { var li0 = document.createElement('li'); li0.className = 'd'; li0.textContent = 'No rolls yet.'; ul.appendChild(li0); return; }
+    hist.forEach(function (r) {
+      var li = document.createElement('li');
+      var d = document.createElement('span'); d.className = 'd';
+      var dice = r.dice.length > 1 ? (r.mode === 'edge' ? 'Edge ' : 'Snag ') + r.dice.join(' & ') + ', kept ' + r.kept : 'Rolled ' + r.kept;
+      d.textContent = dice + (r.mod ? ' ' + sign(r.mod) : '') + (r.dr ? ' vs DR ' + r.dr : '') + (r.band ? ': ' + r.band : '');
+      var t = document.createElement('span'); t.className = 't'; t.textContent = r.total;
+      li.appendChild(d); li.appendChild(t); ul.appendChild(li);
+    });
+  }
+
+  var busy = false;
+  el('roll').onclick = function () {
+    if (busy) return; busy = true;
+    var n = state.mode === 'normal' ? 1 : 2, dice = [];
+    for (var i = 0; i < n; i++) dice.push(d60());
+    var kept = state.mode === 'edge' ? Math.max.apply(null, dice) : state.mode === 'snag' ? Math.min.apply(null, dice) : dice[0];
+    var total = kept + state.mod, b = bandFor(total, state.dr, kept);
+    var stage = el('stage'), face = el('dieN');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.classList.remove('rolling'); void stage.offsetWidth; stage.classList.add('rolling');
+    var ticks = reduce ? 0 : 8, c = 0;
+    (function spin() {
+      if (c++ < ticks) { face.textContent = d60(); setTimeout(spin, 55); return; }
+      face.textContent = kept;
+      el('dieCap').textContent = n > 1 ? (state.mode === 'edge' ? 'Edge: kept the higher' : 'Snag: kept the lower') : 'Tap to roll again';
+      var pair = el('pair'); pair.textContent = '';
+      if (n > 1) {
+        var keptIdx = dice.indexOf(kept);
+        dice.forEach(function (v, j) { var s = document.createElement('span'); s.className = 'pd' + (j === keptIdx ? ' kept' : ''); s.textContent = v; pair.appendChild(s); });
+      }
+      var tot = el('total'); tot.textContent = 'Total ';
+      var bb = document.createElement('b'); bb.textContent = total; tot.appendChild(bb);
+      if (state.mod) tot.appendChild(document.createTextNode(' (' + kept + ' ' + sign(state.mod) + ')'));
+      if (state.dr) tot.appendChild(document.createTextNode(' vs DR ' + state.dr));
+      el('nat').textContent = kept === 1 ? 'Natural 1: something goes wrong, whatever your total.' : kept === 60 ? 'Natural 60!' : '';
+      if (b) setBand(b.k, b.t, b.d); else setBand('none', 'You rolled ' + total, 'Pick a DR to see Success or Fail.');
+      hist.unshift({ mode: state.mode, dice: dice, kept: kept, mod: state.mod, dr: state.dr, total: total, band: b ? b.t : '' });
+      hist = hist.slice(0, 12); save(); renderHist();
+      busy = false;
+    })();
+  };
+  el('clear').onclick = function () { hist = []; save(); renderHist(); };
+  paint(); renderHist();
+})();
+</script>
+</body>
+</html>

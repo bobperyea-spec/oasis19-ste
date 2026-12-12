@@ -66,4 +66,8 @@ fi
 if [ -d community/img/team-headers ]; then
   mkdir -p "$D/community/img/team-headers" && cp -f community/img/team-headers/*.svg "$D/community/img/team-headers/" 2>/dev/null
 fi
+# d60 roller 2026-12-12: public page at /d60/ (new folder, nothing overwritten)
+if [ -f site/d60/index.html ]; then
+  mkdir -p "$D/d60" && cp -f site/d60/index.html "$D/d60/index.html"
+fi
 exit 0

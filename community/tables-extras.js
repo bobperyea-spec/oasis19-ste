@@ -1224,3 +1224,28 @@ X.init = function () {
     });
   }, 800);
 })();
+
+/* d60 roller link in The Castle 2026-12-12: a card under the Castle banner that opens the public roller at /d60/. */
+(function () {
+  'use strict';
+  if (typeof render !== 'function') return;
+  var st = document.createElement('style');
+  st.textContent = '.d60-castle{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #FFD36B;border-radius:14px;padding:12px 14px;margin:0 0 18px;text-decoration:none;color:inherit}' +
+    '.d60-castle:hover{border-color:#E8620A}.d60-castle .d60-ico{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#3a2410;background:conic-gradient(#ffd36b,#f3a91f,#ffd36b,#f5b83a,#ffd36b)}' +
+    '.d60-castle b{display:block}.d60-castle span.s{font-size:.85rem;color:var(--ink3,#6b6485)}';
+  document.head.appendChild(st);
+  function addCard() {
+    var box = document.getElementById('screen-castle');
+    if (!box || box.querySelector('.d60-castle')) return;
+    var a = document.createElement('a');
+    a.className = 'd60-castle'; a.href = '/d60/';
+    a.innerHTML = '<span class="d60-ico">d60</span><span><b>d60 Dice Roller</b><span class="s">Roll for BUGS d60 with Edge, Snag and Difficulty Ratings. Share oasis19.com/d60 with your table; anyone can use it.</span></span>';
+    var hero = box.querySelector('.castle-hero');
+    if (hero && hero.parentNode === box) hero.after(a); else box.insertBefore(a, box.firstChild);
+  }
+  var _render = render;
+  render = function () {
+    _render.apply(this, arguments);
+    try { if (screen === 'castle') addCard(); } catch (e) {}
+  };
+})();
