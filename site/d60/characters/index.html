@@ -253,7 +253,7 @@ footer a{color:var(--ink3)}
     var act = t('div', 'actions');
     var pr = t('button', 'btn btn-ghost', '\u{1F5A8} Print this one'); pr.type = 'button';
     pr.onclick = function () { document.querySelectorAll('.sheet').forEach(function (x) { x.classList.toggle('solo-hide', x !== s); }); window.print(); document.querySelectorAll('.sheet').forEach(function (x) { x.classList.remove('solo-hide'); }); };
-    var roll = t('a', 'btn btn-primary', '\u{1F3B2} Roll for ' + c.name.split(' ')[0]); roll.href = '/d60/';
+    var roll = t('a', 'btn btn-primary', '\u{1F3B2} Roll for ' + c.name.replace(/^(Dr\.|Sister)\s+/, '').split(' ')[0]); roll.href = '/d60/';
     act.appendChild(pr); act.appendChild(roll); s.appendChild(act);
     box.appendChild(s);
   });
