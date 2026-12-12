@@ -1,7 +1,7 @@
 // Oasis19 service worker: caches the app shell so it opens instantly and
 // shows a friendly page offline. Posts and news always come from the network.
 // Also receives photos/text shared from the phone's share sheet.
-const CACHE = 'oasis19-shell-v35';
+const CACHE = 'oasis19-shell-v36';
 const SHELL = ['/community/', '/community/index.html', '/community/app.js?v=33', '/community/tables.js?v=22', '/community/tables-extras.js?v=22', '/community/community.css?v=28', '/community/vendor-supabase.js', '/community/icon-192.png', '/community/icon-512.png'];
 
 self.addEventListener('install', (e) => {

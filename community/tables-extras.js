@@ -1306,3 +1306,61 @@ X.init = function () {
     clearInterval(t); go('castle');
   }, 1000);
 })();
+
+/* Dice tray extras 2026-12-12: a d60 button and Normal / Advantage / Disadvantage rolls.
+   Advantage rolls two dice and keeps the higher (public.roll_dice_keep); on a d60 that is Edge / Snag.
+   The base tray lives in tables.js (live only); this block adds to it when it appears. */
+(function () {
+  'use strict';
+  if (typeof sb === 'undefined') return;
+  var st = document.createElement('style');
+  st.textContent = '.die.d60{background:#FFD36B;clip-path:polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%);border-radius:0;width:44px;height:44px}' +
+    '.dice-mode{font:inherit}.dice-row .tbl-tab.d60btn{background:#fff7e0;border-color:#FFD36B}';
+  document.head.appendChild(st);
+  function tableState() { try { return window.TblX && window.TblX.S && window.TblX.S(); } catch (e) { return null; } }
+  function afterRoll(r) {
+    if (r.error) { toast(r.error.message); return; }
+    var d = r.data || {};
+    toast(d.keep ? ('Rolled ' + d.results.join(' and ') + ', kept ' + d.kept + ': ' + d.total) : ('Rolled ' + d.total));
+    var S = tableState(); if (S && S.reloadThread) S.reloadThread();
+  }
+  function enhance(tray) {
+    if (tray.dataset.x60) return;
+    tray.dataset.x60 = '1';
+    var row = tray.querySelector('.dice-row'), opts = tray.querySelector('.dice-opts');
+    if (!row || !opts) return;
+    var count = opts.querySelector('select');
+    var mod = opts.querySelector('input[type="number"]');
+    var mode = h('select', { class: 'dice-mode', title: 'Advantage rolls two dice and keeps the higher one. Disadvantage keeps the lower one.' },
+      h('option', { value: 'normal', text: 'Normal roll' }),
+      h('option', { value: 'high', text: 'Advantage (keep higher)' }),
+      h('option', { value: 'low', text: 'Disadvantage (keep lower)' }));
+    opts.insertBefore(mode, opts.firstChild);
+    var busy = false;
+    async function roll(sides) {
+      var S = tableState(); if (!S || !S.o || busy) return;
+      busy = true;
+      var m = Math.trunc(Number(mod && mod.value) || 0);
+      var r = mode.value === 'normal'
+        ? await sb.rpc('roll_dice', { p_oasis: S.o.id, p_count: Number(count ? count.value : 1), p_sides: sides, p_mod: m })
+        : await sb.rpc('roll_dice_keep', { p_oasis: S.o.id, p_sides: sides, p_mod: m, p_mode: mode.value });
+      busy = false;
+      afterRoll(r);
+    }
+    // Advantage / disadvantage on the regular die buttons: take over the click before the base handler runs.
+    row.addEventListener('click', function (e) {
+      if (mode.value === 'normal') return;
+      var b = e.target.closest('button'); if (!b || b.classList.contains('d60btn')) return;
+      var m = /^d(\d+)$/.exec((b.textContent || '').trim()); if (!m) return;
+      e.preventDefault(); e.stopPropagation();
+      roll(Number(m[1]));
+    }, true);
+    var d60 = h('button', { type: 'button', class: 'tbl-tab d60btn', text: 'd60', title: 'Roll the d60 (BUGS d60). With Advantage it rolls Edge, with Disadvantage Snag.', onclick: function () { roll(60); } });
+    var d100 = Array.prototype.find.call(row.querySelectorAll('button'), function (b) { return (b.textContent || '').trim() === 'd100'; });
+    if (d100) row.insertBefore(d60, d100); else row.appendChild(d60);
+    mode.onchange = function () { d60.textContent = 'd60'; if (count) count.disabled = mode.value !== 'normal'; };
+  }
+  var obs = new MutationObserver(function () { document.querySelectorAll('.dice-tray').forEach(enhance); });
+  function start() { obs.observe(document.body, { childList: true, subtree: true }); document.querySelectorAll('.dice-tray').forEach(enhance); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
