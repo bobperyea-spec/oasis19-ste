@@ -1249,3 +1249,60 @@ X.init = function () {
     try { if (screen === 'castle') addCard(); } catch (e) {}
   };
 })();
+
+/* A Day at the Beach in The Castle 2026-12-12: members-only reader (table member_files, signed-in read only),
+   plus a jump to The Castle after someone signs up from the d60 roller's offer. */
+(function () {
+  'use strict';
+  if (typeof render !== 'function') return;
+  var st = document.createElement('style');
+  st.textContent = '.adv-castle{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#e8f6ff,#fff4e8);border:2px solid #1E64DC;border-radius:14px;padding:12px 14px;margin:0 0 18px;flex-wrap:wrap}' +
+    '.adv-castle .adv-ico{font-size:2rem;flex:none}.adv-castle .adv-t{flex:1;min-width:180px}.adv-castle b{display:block}.adv-castle span.s{font-size:.85rem;color:var(--ink3,#6b6485)}';
+  document.head.appendChild(st);
+  var ADV_CSS = 'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1036;line-height:1.5;max-width:780px;margin:0 auto;padding:16px}' +
+    'h1{color:#5B2FBE}h2{color:#3E1F94;border-bottom:2px solid #FFD36B;padding-bottom:4px;margin-top:28px}' +
+    'table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}th,td{border:1px solid #e6e0f5;padding:6px;text-align:left;vertical-align:top}th{background:#f1ebff}' +
+    '@media print{h2{break-after:avoid}tr{break-inside:avoid}}';
+  async function openAdventure(btn) {
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Opening...';
+    try {
+      var r = await sb.from('member_files').select('part, name, mime, data').eq('id', 'day-at-the-beach').order('part');
+      if (r.error || !r.data || !r.data.length) throw new Error('The adventure is not ready yet. Please check back soon.');
+      var html = r.data.map(function (x) { return x.data; }).join('');
+      var frame = document.createElement('iframe');
+      frame.title = 'A Day at the Beach';
+      frame.style.cssText = 'width:100%;height:70vh;border:1px solid #e6e0f5;border-radius:10px;background:#fff';
+      frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>A Day at the Beach</title><style>' + ADV_CSS + '</style></head><body>' + html + '</body></html>';
+      var pr = h('button', { type: 'button', class: 'btn-primary', text: '\u{1F5A8} Print or save as PDF', onclick: function () { try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { toast('Use your browser menu to print.'); } } });
+      var card = h('div', { class: 'modal-card', style: 'max-width:900px;width:96vw' }, h('h3', { text: 'A Day at the Beach' }), frame,
+        h('div', { class: 'modal-foot', style: 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px' }, h('button', { type: 'button', class: 'linkbtn', text: 'Close', onclick: closeModal }), pr));
+      clear($('modalRoot')).appendChild(h('div', { class: 'o-modal', onclick: function (e) { if (e.target.classList.contains('o-modal')) closeModal(); } }, card));
+    } catch (e) { toast((e && e.message) || 'Could not open the adventure.'); }
+    btn.disabled = false; btn.textContent = old;
+  }
+  function addAdv() {
+    var box = document.getElementById('screen-castle');
+    if (!box || box.querySelector('.adv-castle')) return;
+    var card = document.createElement('div'); card.className = 'adv-castle';
+    card.innerHTML = '<span class="adv-ico">\u{1F3D6}️</span><span class="adv-t"><b>Free adventure: A Day at the Beach</b><span class="s">A pick-up-and-play BUGS d60 mini adventure in Manhattan Beach, California. Six mutant survivors, no prep for the Guide. Thanks for joining Oasis19!</span></span>';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary'; btn.textContent = '\u{1F4D6} Open the adventure';
+    btn.onclick = function () { openAdventure(btn); };
+    card.appendChild(btn);
+    var after = box.querySelector('.d60-castle') || box.querySelector('.castle-hero');
+    if (after && after.parentNode === box) after.after(card); else box.insertBefore(card, box.firstChild);
+  }
+  var _render = render;
+  render = function () {
+    _render.apply(this, arguments);
+    try { if (screen === 'castle') addAdv(); } catch (e) {}
+  };
+  // Came from the d60 roller's "Sign up free and get the adventure"? Open The Castle once, after sign-in.
+  var tries = 0, t = setInterval(function () {
+    if (++tries > 120) { clearInterval(t); return; }
+    var flag = null; try { flag = localStorage.getItem('o19_after_signup'); } catch (e) {}
+    if (flag !== 'castle') { clearInterval(t); return; }
+    if (!me || !document.getElementById('screen-castle') || typeof go !== 'function') return;
+    try { localStorage.removeItem('o19_after_signup'); } catch (e) {}
+    clearInterval(t); go('castle');
+  }, 1000);
+})();
