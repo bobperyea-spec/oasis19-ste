@@ -1548,3 +1548,36 @@ window.o19GshareRow = function (existing) {
     h('label', { style: 'display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600' }, cb, h('span', { text: 'Allow sharing posts with Google' })),
     note);
 };
+
+/* ===== Ad space: Still Rising (2026-12-17). To undo, delete this block; the old text returns on its own. ===== */
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.ad-box.o19-ad{padding:0;overflow:hidden;border:0;background:#2a1458}' +
+    '.o19-ad a.o19-ad-link{display:block;text-decoration:none;color:#fff;padding:14px 14px 16px;background:linear-gradient(160deg,#2a1458 0%,#5B2FBE 62%,#C45A1A 130%)}' +
+    '.o19-ad .ad-tag{position:static;display:inline-block;background:rgba(255,255,255,.18);color:#fff;font-size:11px;letter-spacing:.06em;padding:1px 8px;border-radius:8px;margin-bottom:8px}' +
+    '.o19-ad-sun{display:block;margin:2px auto 6px}' +
+    '.o19-ad-name{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1.1;text-align:center;margin:0 0 6px}' +
+    '.o19-ad-copy{font-size:13.5px;line-height:1.4;text-align:center;margin:0 0 12px;color:#f3ecff}' +
+    '.o19-ad-btn{display:block;text-align:center;background:#fff;color:#2a1458;font-weight:700;font-size:14px;padding:9px 10px;border-radius:10px}' +
+    '.o19-ad a.o19-ad-link:hover .o19-ad-btn,.o19-ad a.o19-ad-link:focus-visible .o19-ad-btn{background:#ffe9c9}' +
+    '.o19-ad-only{font-size:11px;text-align:center;margin:8px 0 0;color:#d9ccf5}';
+  document.head.appendChild(st);
+  function build() {
+    document.querySelectorAll('.ad-box:not(.o19-ad)').forEach(function (box) {
+      box.classList.add('o19-ad');
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var sun = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      sun.setAttribute('class', 'o19-ad-sun'); sun.setAttribute('width', '72'); sun.setAttribute('height', '40'); sun.setAttribute('viewBox', '0 0 72 40'); sun.setAttribute('aria-hidden', 'true');
+      sun.innerHTML = '<g stroke="#FFD08A" stroke-width="3" stroke-linecap="round"><line x1="36" y1="4" x2="36" y2="11"/><line x1="14" y1="12" x2="19" y2="17"/><line x1="58" y1="12" x2="53" y2="17"/><line x1="4" y1="30" x2="11" y2="30"/><line x1="68" y1="30" x2="61" y2="30"/></g><path d="M18 36a18 18 0 0 1 36 0z" fill="#FFB347"/><line x1="2" y1="36.5" x2="70" y2="36.5" stroke="#FFD08A" stroke-width="2" stroke-linecap="round"/>';
+      var a = h('a', { class: 'o19-ad-link', href: 'https://stillrising.live', target: '_blank', rel: 'sponsored noopener', 'aria-label': 'Advertisement: Still Rising, daily horoscopes for women of a certain age. Opens stillrising.live' },
+        h('span', { class: 'ad-tag', text: 'Ad' }), sun,
+        h('div', { class: 'o19-ad-name', text: 'Still Rising' }),
+        h('p', { class: 'o19-ad-copy', text: 'Daily horoscopes for women of a certain age. About what is really happening in your life right now.' }),
+        h('span', { class: 'o19-ad-btn', text: 'Read today\u2019s horoscope' }),
+        h('div', { class: 'o19-ad-only', text: 'The only ad on Oasis19' }));
+      box.appendChild(a);
+    });
+  }
+  setInterval(build, 1000);
+})();
