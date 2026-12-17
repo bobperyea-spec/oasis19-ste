@@ -175,7 +175,7 @@ header('Cache-Control: public, max-age=300');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title) ?> | <?= e($oasis) ?> | Oasis19</title>
+<title><?= e($title) ?><?= $oasis !== '' ? ' | ' . e($oasis) : '' ?> | Oasis19</title>
 <link rel="icon" type="image/png" href="/community/icon-192.png"><link rel="apple-touch-icon" href="/community/apple-touch-icon.png">
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
@@ -220,7 +220,7 @@ footer a{margin-right:14px}
 <main class="wrap">
 <p class="notice">The author chose to share this post with Google. Comments written after it was shared may be visible here too.</p>
 <article class="card post">
-<p class="meta"><?= e($author) ?> in <a href="<?= e($oasisUrl) ?>"><?= e($oasis) ?></a> &middot; <time datetime="<?= e(gmdate('c', $ts)) ?>"><?= e(gmdate('F j, Y', $ts)) ?></time></p>
+<p class="meta"><?= e($author) ?><?php if ($oasis !== '') { ?> in <a href="<?= e($oasisUrl) ?>"><?= e($oasis) ?></a><?php } ?> &middot; <time datetime="<?= e(gmdate('c', $ts)) ?>"><?= e(gmdate('F j, Y', $ts)) ?></time></p>
 <h1><?= e($title) ?></h1>
 <?php foreach (preg_split('/\R\s*\R/u', $body) ?: [] as $para) { $para = trim($para); if ($para !== '') echo '<p>' . nl2br(e($para), false) . '</p>'; } ?>
 </article>

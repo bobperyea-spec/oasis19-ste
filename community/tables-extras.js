@@ -1526,3 +1526,25 @@ X.init = function () {
   function start() { obs.observe(document.body, { childList: true, subtree: true }); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
+
+/* ===== Oasis settings: owner switch for sharing posts with Google (2026-12-17) ===== */
+window.o19GshareRow = function (existing) {
+  if (!existing || existing.id == null) return null;
+  var cb = h('input', { type: 'checkbox' });
+  cb.checked = existing.allow_google_share !== false;
+  var note = h('div', { class: 'gshare-help', style: 'margin-top:4px', text: 'Members can choose to share their own posts from this oasis with Google. Turn this off to stop that.' });
+  cb.onchange = async function () {
+    var on = cb.checked;
+    if (!on && !confirm('Turn off Google sharing for this oasis? Posts already shared from it will be taken off the public web. Google can take days or weeks to drop them.')) { cb.checked = true; return; }
+    cb.disabled = true;
+    var r = await sb.rpc('set_oasis_google_share', { p_oasis_id: existing.id, p_on: on });
+    cb.disabled = false;
+    if (r.error) { cb.checked = !on; toast(r.error.message || 'Could not change that.'); return; }
+    existing.allow_google_share = on;
+    var m = myOases.find(function (x) { return x.id === existing.id; }); if (m) m.allow_google_share = on;
+    toast(on ? 'Members can share their posts with Google again.' : 'Google sharing is off for this oasis.');
+  };
+  return h('div', { class: 'gshare-owner', style: 'margin-top:12px' },
+    h('label', { style: 'display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600' }, cb, h('span', { text: 'Allow sharing posts with Google' })),
+    note);
+};

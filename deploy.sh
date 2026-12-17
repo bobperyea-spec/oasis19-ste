@@ -74,4 +74,9 @@ if [ -f site/d60/index.html ]; then
   # Ready-made characters page 2026-12-12
   [ -f site/d60/characters/index.html ] && mkdir -p "$D/d60/characters" && cp -f site/d60/characters/index.html "$D/d60/characters/index.html"
 fi
+# Google share 2026-12-17: authors can share any own post unless the oasis owner turned it off (patches live app.js; backed up once, skipped if already patched)
+if [ -f site/patches/google-share.pl ] && [ -f "$D/community/app.js" ]; then
+  [ -e "$D/community/app.js.bak-2026-12-17-pre-gshare" ] || cp "$D/community/app.js" "$D/community/app.js.bak-2026-12-17-pre-gshare"
+  perl site/patches/google-share.pl "$D/community/app.js" 2>&1 | head -3
+fi
 exit 0
