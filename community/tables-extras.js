@@ -1043,9 +1043,9 @@ X.init = function () {
   setInterval(build, 1000);
 })();
 
-/* ===== Photos on posts, and phone share-sheet intake ===== */
+/* ===== Photos on posts (up to 8, shown as a swipe gallery), and phone share-sheet intake ===== */
 (function () {
-  var MAXPX = 1600, MAXMB = 10, CUR = null;
+  var MAXPX = 1600, MAXMB = 10, MAXN = 8, CUR = null;
   function resize(file) {
     return new Promise(function (res, rej) {
       var url = URL.createObjectURL(file), img = new Image();
@@ -1059,56 +1059,83 @@ X.init = function () {
       img.src = url;
     });
   }
-  function setPhoto(cmp, file) {
-    if (!file) return;
-    if (!/^image\//.test(file.type)) { toast('Please choose a photo.'); return; }
-    if (file.size > MAXMB * 1048576) { toast('That photo is over ' + MAXMB + ' MB. Please pick a smaller one.'); return; }
-    cmp._img = file; cmp._imgUrl = null;
+  function renderThumbs(cmp) {
     var info = cmp.querySelector('.o19-photo-info'); if (!info) return;
     clear(info);
-    var th = h('img', { src: URL.createObjectURL(file), alt: 'Photo to post', style: 'height:44px;border-radius:6px;vertical-align:middle;margin-right:6px' });
-    info.append(th, h('button', { type: 'button', class: 'linkbtn danger', text: 'remove', onclick: function () { cmp._img = null; cmp._imgUrl = null; clear(info); } }));
+    var list = cmp._imgs || [];
+    list.forEach(function (f, i) {
+      info.append(h('span', { style: 'display:inline-block;position:relative;margin-right:8px;vertical-align:middle' },
+        h('img', { src: URL.createObjectURL(f), alt: 'Photo ' + (i + 1) + ' to post', style: 'height:44px;border-radius:6px;display:block' }),
+        h('button', { type: 'button', title: 'Remove this photo', 'aria-label': 'Remove photo ' + (i + 1), text: '\u00d7',
+          style: 'position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#222;color:#fff;font-size:14px;line-height:20px;padding:0;cursor:pointer',
+          onclick: function () { cmp._imgs.splice(i, 1); cmp._imgUrls = null; renderThumbs(cmp); } })));
+    });
+    if (list.length > 1) info.append(h('span', { text: list.length + ' photos', style: 'font-size:12px;opacity:.7' }));
+  }
+  function addPhotos(cmp, files) {
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return;
+    cmp._imgs = cmp._imgs || [];
+    var bad = 0, big = 0, full = 0;
+    files.forEach(function (file) {
+      if (!/^image\//.test(file.type)) { bad++; return; }
+      if (file.size > MAXMB * 1048576) { big++; return; }
+      if (cmp._imgs.length >= MAXN) { full++; return; }
+      cmp._imgs.push(file);
+    });
+    cmp._imgUrls = null;
+    if (bad) toast('Please choose photos only.');
+    else if (big) toast(big + ' photo' + (big > 1 ? 's were' : ' was') + ' over ' + MAXMB + ' MB and skipped.');
+    else if (full) toast('Up to ' + MAXN + ' photos per post.');
+    renderThumbs(cmp);
   }
   function decorate() {
     document.querySelectorAll('.compose').forEach(function (cmp) {
       if (cmp._o19p) return;
       var vb = cmp.querySelector('.vid-btn'); if (!vb || !vb.parentNode) return;
       cmp._o19p = true;
-      var inp = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/gif', class: 'hidden' });
-      inp.onchange = function () { setPhoto(cmp, inp.files[0]); inp.value = ''; };
-      var b = h('button', { type: 'button', class: 'vid-btn', title: 'Add a photo (up to ' + MAXMB + ' MB; resized to ' + MAXPX + ' px)', text: '🖼️ Photo', onclick: function () { inp.click(); } });
+      var inp = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/gif', multiple: true, class: 'hidden' });
+      inp.onchange = function () { addPhotos(cmp, inp.files); inp.value = ''; };
+      var b = h('button', { type: 'button', class: 'vid-btn', title: 'Add photos (up to ' + MAXN + ', ' + MAXMB + ' MB each; resized to ' + MAXPX + ' px)', text: '\u{1F5BC}\uFE0F Photos', onclick: function () { inp.click(); } });
       var info = h('span', { class: 'vid-info o19-photo-info' });
       vb.parentNode.insertBefore(b, vb); vb.parentNode.insertBefore(inp, vb); vb.parentNode.insertBefore(info, vb.nextSibling);
-      cmp._setPhoto = function (f) { setPhoto(cmp, f); };
+      cmp._setPhoto = function (f) { addPhotos(cmp, [f]); };
     });
   }
-  // On Post: upload the photo first, then let the normal handler run
+  // On Post: upload the photos first, then let the normal handler run
   document.addEventListener('click', async function (ev) {
     var btn = ev.target.closest && ev.target.closest('.compose .btn-primary'); if (!btn) return;
-    var cmp = btn.closest('.compose'); if (!cmp || !cmp._img) return;
-    if (cmp._imgUrl) { CUR = cmp; return; }
+    var cmp = btn.closest('.compose'); if (!cmp || !cmp._imgs || !cmp._imgs.length) return;
+    if (cmp._imgUrls) { CUR = cmp; return; }
     ev.stopImmediatePropagation(); ev.preventDefault();
-    var ta = cmp.querySelector('textarea'); if (ta && !ta.value.trim()) ta.value = 'Shared a photo';
-    var old = btn.textContent; btn.disabled = true; btn.textContent = 'Uploading…';
+    var ta = cmp.querySelector('textarea'); if (ta && !ta.value.trim()) ta.value = cmp._imgs.length > 1 ? 'Shared photos' : 'Shared a photo';
+    var old = btn.textContent, n = cmp._imgs.length; btn.disabled = true;
     try {
-      var blob = await resize(cmp._img);
-      var path = me.id + '/p-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now()) + '.jpg';
-      var up = await sb.storage.from('table-files').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
-      if (up.error) throw up.error;
-      cmp._imgUrl = sb.storage.from('table-files').getPublicUrl(path).data.publicUrl;
+      var urls = [];
+      for (var i = 0; i < n; i++) {
+        btn.textContent = n > 1 ? 'Uploading ' + (i + 1) + ' of ' + n + '\u2026' : 'Uploading\u2026';
+        var blob = await resize(cmp._imgs[i]);
+        var path = me.id + '/p-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + i) + '.jpg';
+        var up = await sb.storage.from('table-files').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+        if (up.error) throw up.error;
+        urls.push(sb.storage.from('table-files').getPublicUrl(path).data.publicUrl);
+      }
+      cmp._imgUrls = urls;
       btn.disabled = false; btn.textContent = old; btn.click();
-    } catch (e) { toast(e.message || 'Could not upload that photo.'); btn.disabled = false; btn.textContent = old; }
+    } catch (e) { toast(e.message || 'Could not upload those photos.'); btn.disabled = false; btn.textContent = old; }
   }, true);
-  // Attach the photo to the post row
+  // Attach the photos to the post row: first photo in file_url (works everywhere), all of them in images
   var of = sb.from.bind(sb);
   sb.from = function (t) {
     var q = of(t);
     if (t === 'posts' && q && q.insert) {
       var oi = q.insert.bind(q);
       q.insert = function (row) {
-        if (CUR && CUR._imgUrl && row && !Array.isArray(row) && !row.file_url) {
-          row = Object.assign({}, row, { file_url: CUR._imgUrl, file_name: 'photo.jpg' });
-          var c = CUR; CUR = null; c._img = null; c._imgUrl = null; var i = c.querySelector('.o19-photo-info'); if (i) clear(i);
+        if (CUR && CUR._imgUrls && CUR._imgUrls.length && row && !Array.isArray(row) && !row.file_url) {
+          var u = CUR._imgUrls;
+          row = Object.assign({}, row, { file_url: u[0], file_name: 'photo.jpg' });
+          if (u.length > 1) row.images = u;
+          var c = CUR; CUR = null; c._imgs = []; c._imgUrls = null; renderThumbs(c);
         }
         return oi(row);
       };
@@ -1116,6 +1143,61 @@ X.init = function () {
     return q;
   };
   setInterval(decorate, 800);
+
+  // ---- Gallery: posts with 2+ photos show as a swipeable slideshow ----
+  var st = document.createElement('style');
+  st.textContent = '.o19-gal{position:relative;margin-top:8px;border-radius:10px;overflow:hidden;background:#111}' +
+    '.o19-gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
+    '.o19-gal-track::-webkit-scrollbar{display:none}' +
+    '.o19-gal-slide{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center}' +
+    '.o19-gal-slide img{width:100%;max-height:440px;object-fit:contain;display:block}' +
+    '.o19-gal-count{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px}' +
+    '.o19-gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:34px;padding:0;cursor:pointer}' +
+    '.o19-gal-prev{left:8px}.o19-gal-next{right:8px}' +
+    '.o19-gal-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}' +
+    '.o19-gal-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer}' +
+    '.o19-gal-dot.on{background:#fff}';
+  document.head.appendChild(st);
+  var MULTI = {}, KNOWN = {}, loading = false, lastLoad = 0;
+  function loadMap() {
+    if (loading || Date.now() - lastLoad < 5000) return;
+    loading = true; lastLoad = Date.now();
+    sb.from('posts').select('file_url, images').not('file_url', 'is', null).order('created_at', { ascending: false }).limit(400).then(function (r) {
+      (r.data || []).forEach(function (p) {
+        KNOWN[p.file_url] = true;
+        if (Array.isArray(p.images) && p.images.length > 1) MULTI[p.file_url] = p.images;
+      });
+      loading = false;
+    }, function () { loading = false; });
+  }
+  function gallery(urls) {
+    var cur = 0, n = urls.length;
+    var track = h('div', { class: 'o19-gal-track', tabindex: '0', role: 'group', 'aria-label': 'Photo gallery, ' + n + ' photos' },
+      urls.map(function (u, i) { return h('a', { class: 'o19-gal-slide', href: u, target: '_blank', rel: 'noopener noreferrer' }, h('img', { src: u, alt: 'Photo ' + (i + 1) + ' of ' + n, loading: 'lazy' })); }));
+    var count = h('span', { class: 'o19-gal-count', text: '1 / ' + n });
+    var dots = h('div', { class: 'o19-gal-dots' }, urls.map(function (u, i) { return h('button', { type: 'button', class: 'o19-gal-dot' + (i ? '' : ' on'), 'aria-label': 'Show photo ' + (i + 1), onclick: function () { go(i); } }); }));
+    function go(i) { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+    track.addEventListener('scroll', function () {
+      var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (i === cur) return; cur = i; count.textContent = (i + 1) + ' / ' + n;
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+    });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
+    return h('div', { class: 'o19-gal' }, track, count,
+      h('button', { type: 'button', class: 'o19-gal-nav o19-gal-prev', 'aria-label': 'Previous photo', text: '\u2039', onclick: function () { go(cur - 1); } }),
+      h('button', { type: 'button', class: 'o19-gal-nav o19-gal-next', 'aria-label': 'Next photo', text: '\u203a', onclick: function () { go(cur + 1); } }),
+      dots);
+  }
+  function decorateGalleries() {
+    document.querySelectorAll('img.post-img').forEach(function (img) {
+      if (img.closest('.o19-gal')) return;
+      var src = img.getAttribute('src'), a = img.parentNode;
+      if (!a || a.tagName !== 'A') return;
+      if (MULTI[src]) { a.replaceWith(gallery(MULTI[src])); }
+      else if (!KNOWN[src]) loadMap();
+    });
+  }
+  setInterval(decorateGalleries, 800);
 
   // Photos or text shared to Oasis19 from the phone's share sheet (Android installed app)
   if (/[?&]shared=1/.test(location.search)) {
