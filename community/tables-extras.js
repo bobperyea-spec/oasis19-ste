@@ -1229,21 +1229,38 @@ X.init = function () {
   function isInstalled() {
     return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   }
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   function help() {
-    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var steps = ios
       ? ['Open Oasis19 in Safari (not inside another app).', 'Tap the Share button (the square with an arrow).', 'Scroll down and tap "Add to Home Screen".', 'Tap Add. The Oasis19 icon appears on your home screen.']
-      : ['Open Oasis19 in Chrome.', 'Tap the three dots menu in the top right.', 'Tap "Install app" (or "Add to Home screen").', 'Tap Install. The Oasis19 icon appears with your other apps.'];
+      : /android/i.test(ua)
+        ? ['Open Oasis19 in Chrome.', 'Tap the three dots menu in the top right.', 'Tap "Install app" (or "Add to Home screen").', 'Tap Install. The Oasis19 icon appears with your other apps.']
+        : ['On your phone, go to oasis19.com.', 'Tap the big "Get the app" button.', 'On this computer, you can also open your browser menu and choose "Install Oasis19".'];
     clear($('modalRoot')).appendChild(h('div', { class: 'o-modal', onclick: function (ev) { if (ev.target.classList.contains('o-modal')) closeModal(); } },
       h('div', { class: 'modal-card' }, h('h3', { text: 'Get the Oasis19 app' }),
-        h('p', { class: 'hint', text: 'Oasis19 installs straight from the website. There is no app store and nothing to download.' }),
+        h('p', { class: 'hint', text: 'It installs straight from this website, so you can skip the app store.' }),
         h('ol', { style: 'padding-left:20px;line-height:1.7' }, steps.map(function (s) { return h('li', { text: s }); })),
-        h('div', { class: 'modal-foot', style: 'display:flex;justify-content:flex-end;margin-top:12px' }, h('button', { class: 'btn-primary', text: 'Got it', onclick: closeModal })))));
+        h('div', { class: 'modal-foot', style: 'display:flex;justify-content:flex-end;margin-top:12px' }, h('button', { class: 'btn-primary', type: 'button', text: 'Got it', onclick: closeModal })))));
   }
+  function gone() { ['getAppBtn', 'getAppBig'].forEach(function (id) { var b = $(id); if (b) b.remove(); }); }
+  window.addEventListener('appinstalled', gone);
   async function install() {
     if (deferred) {
-      try { deferred.prompt(); var r = await deferred.userChoice; deferred = null; if (r && r.outcome === 'accepted') { var b = $('getAppBtn'); if (b) b.remove(); } } catch (e) { help(); }
+      var d = deferred; deferred = null;
+      try { await d.prompt(); var r = await d.userChoice; if (r && r.outcome === 'accepted') gone(); } catch (e) { help(); }
     } else help();
+  }
+  // Big button on the sign-in screen (2026-12-23)
+  var form = $('authForm');
+  if (form && !isInstalled()) {
+    form.parentNode.insertBefore(h('button', { id: 'getAppBig', type: 'button', text: '📲 Get the app', onclick: install,
+      style: 'display:block;width:100%;min-height:64px;margin:4px 0 18px;padding:14px 18px;border:0;border-radius:14px;background:#f08a24;color:#1d1b2e;font:inherit;font-size:1.35rem;font-weight:800;cursor:pointer' }), $('authMsg') || form);
+  }
+  // The home page button lands here with ?getapp=1. iPhones never offer a one-tap install, so show the steps.
+  if (/[?&]getapp=1/.test(location.search)) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (ios && !isInstalled()) help();
   }
   function place() {
     var head = $('profileHead'), btn = $('getAppBtn');
@@ -1580,4 +1597,44 @@ window.o19GshareRow = function (existing) {
     });
   }
   setInterval(build, 1000);
+})();
+
+/* ===== Easier sign in 2026-12-23: wrong password and "already have an account" offer the reset link in one tap ===== */
+(function () {
+  var box = $('authMsg'), form = $('authForm'), pw = $('password');
+  if (!box || !form || !pw) return;
+  var EXISTS = 'You already have an account.';
+  // Signing up again with a known email sends nothing. Try the typed password first, then say so.
+  var realSignUp = sb.auth.signUp.bind(sb.auth);
+  sb.auth.signUp = async function (o) {
+    var r = await realSignUp(o), u = r && r.data && r.data.user;
+    if (r.error || !u || !Array.isArray(u.identities) || u.identities.length) return r;
+    var t = await sb.auth.signInWithPassword({ email: o.email, password: o.password });
+    return t.error ? { data: { user: null, session: null }, error: new Error(EXISTS) } : t;
+  };
+  function offer(lead) {
+    var email = $('email').value.trim();
+    var btn = h('button', { type: 'button', class: 'btn-primary', text: 'Email me a link', style: 'display:block;width:100%;min-height:48px;margin-top:10px' });
+    btn.onclick = async function () {
+      btn.disabled = true;
+      var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/community/' });
+      if (r.error) {
+        btn.disabled = false;
+        btn.textContent = /after \d+ seconds|rate limit/i.test(r.error.message) ? 'Wait a minute, then tap again' : 'That didn\u2019t send. Tap to try again';
+        return;
+      }
+      clear(box).appendChild(h('div', { class: 'msg' }, h('strong', { text: 'Check your email.' }), h('br'),
+        'We sent a link to ' + email + '. Tap it, pick a new password, and you\u2019re in. If you don\u2019t see it, look in your spam folder.'));
+    };
+    clear(box).appendChild(h('div', { class: 'msg' }, h('strong', { text: lead }), h('br'), 'Try your password again, or get a link to set a new one.', btn));
+  }
+  new MutationObserver(function () {
+    var t = box.textContent.trim();
+    if (/^invalid login credentials\.?$/i.test(t)) offer('That email and password don\u2019t match.');
+    else if (t === EXISTS) { setAuthMode(false); offer(EXISTS); }
+  }).observe(box, { childList: true, subtree: true, characterData: true });
+  // Show password, so typing on a phone is easy to check
+  var cb = h('input', { type: 'checkbox', id: 'showPw', style: 'width:22px;height:22px;margin:0;flex:none' });
+  cb.onchange = function () { pw.type = cb.checked ? 'text' : 'password'; };
+  form.insertBefore(h('label', { style: 'display:flex;align-items:center;gap:8px;min-height:40px;margin:0 0 8px;cursor:pointer;font-size:.95rem' }, cb, 'Show password'), pw.nextSibling);
 })();

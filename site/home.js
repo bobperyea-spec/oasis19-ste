@@ -7,3 +7,17 @@
     }
   } catch (e) {}
 })();
+
+// Get the app: when the phone offers a one-tap install, do it right here. Otherwise the link opens the app page with the steps.
+(function () {
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  document.querySelectorAll('.getapp').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (!deferred) return;
+      ev.preventDefault();
+      var d = deferred; deferred = null;
+      d.prompt();
+    });
+  });
+})();
