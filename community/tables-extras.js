@@ -1638,3 +1638,128 @@ window.o19GshareRow = function (existing) {
   cb.onchange = function () { pw.type = cb.checked ? 'text' : 'password'; };
   form.insertBefore(h('label', { style: 'display:flex;align-items:center;gap:8px;min-height:40px;margin:0 0 8px;cursor:pointer;font-size:.95rem' }, cb, 'Show password'), pw.nextSibling);
 })();
+
+/* ===== Share posts with members, open one post by link (?p=ID), and a Tag button (2026-12-25) ===== */
+(function () {
+  'use strict';
+  var BASE = 'https://oasis19.com';
+  var st = document.createElement('style');
+  st.textContent = '.o19-sp-row{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 8px;border:0;border-radius:10px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}' +
+    '.o19-sp-row[aria-pressed="true"]{background:#efeafc}' +
+    '.o19-sp-row .ck{margin-left:auto;width:24px;height:24px;flex:none;border-radius:50%;border:2px solid #cfc8e6;line-height:20px;text-align:center;font-size:14px;color:#fff}' +
+    '.o19-sp-row[aria-pressed="true"] .ck{background:#5B2FBE;border-color:#5B2FBE}' +
+    '.o19-sp-list{max-height:34vh;overflow:auto;margin:8px 0}' +
+    '.o19-sp-in{width:100%;box-sizing:border-box;min-height:44px;font-size:16px}' +
+    '.o19-onepost{max-height:88vh;overflow:auto}';
+  document.head.appendChild(st);
+
+  function modal(card) {
+    clear($('modalRoot')).appendChild(h('div', { class: 'o-modal', onclick: function (e) { if (e.target.classList.contains('o-modal')) closeModal(); } }, card));
+  }
+
+  /* ---------- share one post ---------- */
+  function openSharePost(p) {
+    var picked = {}, seq = 0, timer = null;
+    var isPriv = !!(p.oases && p.oases.is_private);
+    var link = p.web_public ? BASE + '/p/' + p.id : BASE + '/community/?p=' + p.id;
+    var find = h('input', { type: 'text', class: 'o19-sp-in', maxlength: '40', placeholder: 'Search for a member', 'aria-label': 'Search for a member' });
+    var list = h('div', { class: 'o19-sp-list' });
+    var noteIn = h('input', { type: 'text', class: 'o19-sp-in', maxlength: '200', placeholder: 'Add a note (optional)', 'aria-label': 'Add a note' });
+    var send = h('button', { type: 'button', class: 'btn-primary', text: 'Share', disabled: true });
+    function count() { return Object.keys(picked).length; }
+    function paint() { var n = count(); send.disabled = !n; send.textContent = n ? 'Share with ' + n : 'Share'; }
+    async function run() {
+      var my = ++seq;
+      var r = await sb.rpc('shareable_people', { p_post: p.id, q: find.value.trim() });
+      if (my !== seq) return;
+      clear(list);
+      if (r.error) { list.appendChild(h('div', { class: 'empty', text: 'Could not load members. Please try again.' })); return; }
+      var rows = r.data || [];
+      if (!rows.length) { list.appendChild(h('div', { class: 'empty', text: isPriv ? 'No one found. This post is in a private oasis, so only its members can see it.' : 'No one found.' })); return; }
+      rows.forEach(function (u) {
+        var ck = h('span', { class: 'ck', 'aria-hidden': 'true', text: picked[u.id] ? '\u2713' : '' });
+        var row = h('button', { type: 'button', class: 'o19-sp-row', 'aria-pressed': picked[u.id] ? 'true' : 'false' }, personAvatar(u, 'av-sm'),
+          h('span', { style: 'min-width:0' }, h('span', { style: 'display:block;font-weight:600', text: nameOf(u) }), h('span', { style: 'display:block;font-size:.82rem;color:var(--ink3)', text: '@' + u.username })), ck);
+        row.onclick = function () {
+          if (picked[u.id]) delete picked[u.id];
+          else if (count() >= 10) { toast('Up to 10 people at a time.'); return; }
+          else picked[u.id] = true;
+          row.setAttribute('aria-pressed', picked[u.id] ? 'true' : 'false'); ck.textContent = picked[u.id] ? '\u2713' : ''; paint();
+        };
+        list.appendChild(row);
+      });
+    }
+    find.oninput = function () { clearTimeout(timer); timer = setTimeout(run, 250); };
+    send.onclick = async function () {
+      send.disabled = true;
+      var r = await sb.rpc('share_post', { p_post: p.id, p_users: Object.keys(picked), p_note: noteIn.value.trim() || null });
+      if (r.error) { toast(r.error.message); paint(); return; }
+      closeModal();
+      toast(r.data ? 'Shared with ' + r.data + (r.data === 1 ? ' person.' : ' people.') : 'You already shared this post with them.');
+    };
+    var copy = h('button', { type: 'button', class: 'btn-outline', text: 'Copy link', onclick: function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast('Link copied.'); }, function () { window.prompt('Copy this link:', link); });
+    } });
+    var more = navigator.share ? h('button', { type: 'button', class: 'btn-outline', text: 'Send with another app', onclick: function () { navigator.share({ title: 'A post on Oasis19', url: link }).catch(function () {}); } }) : null;
+    modal(h('div', { class: 'modal-card' }, h('h3', { text: 'Share this post' }), find, list, noteIn,
+      h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:10px' }, copy, more),
+      h('div', { style: 'font-size:.82rem;color:var(--ink3);margin-top:6px', text: isPriv ? 'The link only opens for members of this oasis.' : p.web_public ? 'Anyone can open the link.' : 'People need to sign in to open the link.' }),
+      h('div', { class: 'modal-foot' }, h('button', { type: 'button', class: 'linkbtn', text: 'Cancel', onclick: closeModal }), send)));
+    run();
+  }
+
+  if (typeof window.renderPost === 'function') {
+    var orig = window.renderPost;
+    window.renderPost = function (p, opts) {
+      var card = orig.apply(this, arguments);
+      try {
+        var bar = card && p && p.id && card.querySelector('.post-actions');
+        if (bar) bar.insertBefore(h('button', { type: 'button', class: 'post-action o19-share-post', title: 'Share this post', text: '\u2197\uFE0F Share', onclick: function () { openSharePost(p); } }), bar.children[2] || null);
+      } catch (e) { /* never break the feed */ }
+      return card;
+    };
+  }
+
+  /* ---------- open one post (from an alert, an email or a shared link) ---------- */
+  async function openPost(id) {
+    id = Number(id); if (!id) return;
+    var body = h('div', {}, h('div', { class: 'empty', text: 'Loading\u2026' }));
+    modal(h('div', { class: 'modal-card o19-onepost' }, body, h('div', { class: 'modal-foot' }, h('button', { type: 'button', class: 'linkbtn', text: 'Close', onclick: closeModal }))));
+    var r = await sb.from('posts').select(POST_SEL).eq('id', id).maybeSingle();
+    clear(body);
+    if (r.error || !r.data) { body.appendChild(h('div', { class: 'empty', text: 'This post was deleted, or it is in a private oasis you have not joined.' })); return; }
+    if (r.data.comments && r.data.comments.length) openComments.add(id);
+    body.appendChild(window.renderPost(r.data, { reload: function () { openPost(id); } }));
+    // names, oasis chips and tags go to another screen, so close this window first
+    body.addEventListener('click', function (e) { if (e.target.closest('.post-author, .oasis-chip, .tg-link')) closeModal(); }, true);
+  }
+  window.o19OpenPost = openPost;
+  try {
+    var m = /[?&]p=(\d+)/.exec(location.search);
+    if (m) { sessionStorage.setItem('o19_post', m[1]); history.replaceState(null, '', location.pathname); }
+  } catch (e) {}
+  var deep = setInterval(function () {
+    var id = null; try { id = sessionStorage.getItem('o19_post'); } catch (e) {}
+    if (!id) { clearInterval(deep); return; }
+    if (!me || !profile) return;
+    clearInterval(deep);
+    try { sessionStorage.removeItem('o19_post'); } catch (e) {}
+    setTimeout(function () { openPost(id); }, 1000);
+  }, 500);
+
+  /* ---------- Tag button: types an @ so the member list opens ---------- */
+  function addTagButtons() {
+    document.querySelectorAll('.compose').forEach(function (cmp) {
+      if (cmp._o19tag) return;
+      var vb = cmp.querySelector('.vid-btn'), ta = cmp.querySelector('textarea.compose-input'); if (!vb || !ta) return;
+      cmp._o19tag = true;
+      vb.parentNode.insertBefore(h('button', { type: 'button', class: 'vid-btn', title: 'Tag a member', text: '@ Tag', onclick: function () {
+        var s = ta.selectionStart, before = ta.value.slice(0, s), add = (before && !/\s$/.test(before) ? ' ' : '') + '@';
+        ta.value = before + add + ta.value.slice(ta.selectionEnd);
+        ta.focus(); ta.setSelectionRange(s + add.length, s + add.length);
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      } }), vb);
+    });
+  }
+  setInterval(addTagButtons, 800);
+})();

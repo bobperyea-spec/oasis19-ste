@@ -79,4 +79,9 @@ if [ -f site/patches/google-share.pl ] && [ -f "$D/community/app.js" ]; then
   [ -e "$D/community/app.js.bak-2026-12-17-pre-gshare" ] || cp "$D/community/app.js" "$D/community/app.js.bak-2026-12-17-pre-gshare"
   perl site/patches/google-share.pl "$D/community/app.js" 2>&1 | head -3
 fi
+# Share posts and tag members 2026-12-25 (patches live app.js; backed up once, skipped if already patched)
+if [ -f site/patches/share-tag.pl ] && [ -f "$D/community/app.js" ]; then
+  [ -e "$D/community/app.js.bak-2026-12-25-pre-share-tag" ] || cp "$D/community/app.js" "$D/community/app.js.bak-2026-12-25-pre-share-tag"
+  perl site/patches/share-tag.pl "$D/community/app.js" 2>&1 | head -3
+fi
 exit 0
